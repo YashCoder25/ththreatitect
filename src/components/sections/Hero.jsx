@@ -44,7 +44,7 @@ export default function Hero({ ready }) {
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <motion.p {...fade(0.1)} className="mb-7 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-mist">
-            <span className="h-px w-10 bg-signal" aria-hidden="true" />
+            <span className="h-px w-10 rounded-full bg-signal" aria-hidden="true" />
             Technology / Cybersecurity / GRC
           </motion.p>
 

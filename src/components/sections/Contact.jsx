@@ -10,7 +10,7 @@ import Section from '../ui/Section';
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
 const empty = { name: '', email: '', company: '', service: '', message: '' };
 const field =
-  'w-full rounded-2xl border border-white/10 bg-ink-900/60 px-4 py-3 text-white placeholder:text-mist/50 transition focus:border-signal focus:outline-none focus-visible:ring-0';
+  'w-full rounded-2xl border border-white/[0.09] bg-white/[0.035] px-4 py-3.5 text-white placeholder:text-mist/50 transition duration-300 focus:border-signal/60 focus:bg-white/[0.055] focus:outline-none focus-visible:ring-0';
 
 export default function Contact() {
   const [form, setForm] = useState(empty);

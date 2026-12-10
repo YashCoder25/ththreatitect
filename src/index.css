@@ -22,6 +22,16 @@
     background-size: auto, auto, 64px 64px, 64px 64px;
     background-position: center;
   }
+  body::before {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(4, 6, 13, 0.05), rgba(4, 6, 13, 0.78)),
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.025), transparent 42%);
+  }
   h1, h2, h3, h4 { @apply font-display text-white; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: rgba(91, 231, 255, 0.25); color: #fff; }
@@ -35,8 +45,10 @@
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .glass {
-    @apply border border-white/10 bg-white/[0.035] backdrop-blur-xl;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    @apply border border-white/[0.09] bg-white/[0.045] backdrop-blur-2xl;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      0 24px 60px -36px rgba(0, 0, 0, 0.9);
   }
   .text-gradient { @apply bg-signal-gradient bg-clip-text text-transparent; }
 

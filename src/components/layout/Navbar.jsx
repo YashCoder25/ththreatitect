@@ -25,8 +25,8 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
       <nav
         aria-label="Primary"
-        className={`container-x mt-3 flex items-center justify-between rounded-full py-3 transition-all duration-500 ${
-          scrolled ? 'glass bg-ink-900/60 sm:max-w-5xl' : ''
+        className={`container-x mt-3 flex items-center justify-between px-4 py-2.5 transition-all duration-500 sm:px-5 ${
+          scrolled ? 'glass rounded-full bg-ink-900/75 sm:max-w-5xl' : ''
         }`}
       >
         <Logo />

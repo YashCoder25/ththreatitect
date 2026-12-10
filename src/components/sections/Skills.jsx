@@ -5,7 +5,7 @@ import Section from '../ui/Section';
 function Marquee({ items }) {
   const loop = [...items, ...items];
   return (
-    <div aria-hidden="true" className="relative mt-20 overflow-hidden border-y border-white/10 py-6 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+    <div aria-hidden="true" className="relative mt-20 overflow-hidden border-y border-white/[0.08] py-7 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
       <div className="flex w-max animate-marquee gap-12 motion-reduce:animate-none">
         {loop.map((t, i) => (
           <span key={i} className="whitespace-nowrap font-display text-2xl text-white/25">{t}</span>
