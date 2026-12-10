@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  base: '/ththreatitect/',
   plugins: [react()],
   build: {
     target: 'es2019',

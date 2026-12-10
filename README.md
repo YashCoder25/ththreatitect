@@ -18,6 +18,11 @@ Import the repo in Vercel. It detects Vite automatically (build: `npm run build`
 Optionally set `VITE_FORM_ENDPOINT` (see `.env.example`) so the contact form posts to a form service;
 without it the form opens the visitor's email app with the message prefilled.
 
+## Deploy to GitHub Pages
+
+Pushes to `main` automatically build and deploy the site to:
+`https://yashcoder25.github.io/ththreatitect/`
+
 ## Editing content
 
 All copy lives in `src/data`, so you rarely need to touch components:
