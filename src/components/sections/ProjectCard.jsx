@@ -5,7 +5,11 @@ import GlassCard from '../ui/GlassCard';
 export default function ProjectCard({ title, summary, tags, icon: Icon, featured }) {
   return (
     <motion.div whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} className="h-full">
-      <GlassCard as="article" className={`flex h-full flex-col p-7 ${featured ? 'sm:p-10' : ''}`}>
+      <GlassCard as="article" className={`corner-cuts flex h-full flex-col p-7 ${featured ? 'sm:p-10' : ''}`}>
+        <div className="mb-5 flex items-center justify-between border-b border-white/[0.07] pb-3 font-mono text-[9px] uppercase tracking-[0.22em] text-mist/60">
+          <span>Threatitect / Service</span>
+          <span className="text-signal">● Available</span>
+        </div>
         <div className="flex items-start justify-between">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-signal-gradient text-xl text-ink-950">
             <Icon aria-hidden="true" />
