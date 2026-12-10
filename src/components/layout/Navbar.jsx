@@ -1,0 +1,103 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FiMenu, FiX } from 'react-icons/fi';
+import { navLinks } from '../../data/site';
+import useScrollSpy from '../../hooks/useScrollSpy';
+import useScrolled from '../../hooks/useScrolled';
+import useLockBodyScroll from '../../hooks/useLockBodyScroll';
+import Logo from './Logo';
+
+const ids = navLinks.map((l) => l.id);
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const active = useScrollSpy(ids);
+  const scrolled = useScrolled();
+  useLockBodyScroll(open);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
+      <nav
+        aria-label="Primary"
+        className={`container-x mt-3 flex items-center justify-between rounded-full py-3 transition-all duration-500 ${
+          scrolled ? 'glass bg-ink-900/60 sm:max-w-5xl' : ''
+        }`}
+      >
+        <Logo />
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? 'true' : undefined}
+                className="relative rounded-full px-4 py-2 text-sm text-mist transition-colors hover:text-white aria-[current]:text-white"
+              >
+                {active === id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
+                    transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                  />
+                )}
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a href="#contact" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink-950 transition hover:bg-signal md:inline-block">
+          Get a security review
+        </a>
+
+        <button
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-full text-white md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <FiX size={22} /> : <FiMenu size={22} />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            className="fixed inset-0 top-0 -z-10 bg-ink-950/95 backdrop-blur-xl md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <ul className="container-x flex h-full flex-col justify-center gap-2">
+              {navLinks.map(({ id, label }, i) => (
+                <motion.li
+                  key={id}
+                  initial={{ opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 * i + 0.1 }}
+                >
+                  <a
+                    href={`#${id}`}
+                    onClick={() => setOpen(false)}
+                    className="block py-2 font-display text-4xl font-semibold text-white"
+                  >
+                    {label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
