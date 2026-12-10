@@ -21,7 +21,7 @@ export default function Skills() {
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
         {capabilities.map(({ group, items }, i) => (
           <Reveal key={group} delay={i * 0.08}>
-            <h3 className="border-b border-white/10 pb-4 text-xl font-semibold">{group}</h3>
+            <h3 className="border-b border-white/10 pb-4 text-lg font-semibold">{group}</h3>
             <ul className="mt-5 flex flex-wrap gap-2.5">
               {items.map((item) => (
                 <li

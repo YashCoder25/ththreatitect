@@ -19,9 +19,9 @@ export default function About() {
                 <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.045]">
                   <Icon className="text-2xl text-signal" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.22em] text-mist/50">0{i + 1}</span>
+                <span className="text-xs tracking-wider text-mist/50">0{i + 1}</span>
               </div>
-              <h3 className="text-[1.7rem] font-semibold leading-tight">{title}</h3>
+              <h3 className="text-2xl font-semibold leading-tight">{title}</h3>
               <p className="mt-2 text-sm font-medium text-alert">{promise}</p>
               <p className="mt-5 leading-[1.75] text-mist">{body}</p>
             </GlassCard>

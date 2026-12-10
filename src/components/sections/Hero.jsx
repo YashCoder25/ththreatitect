@@ -43,12 +43,12 @@ export default function Hero({ ready }) {
       <BackgroundGlow />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
-          <motion.p {...fade(0.1)} className="mb-7 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-mist">
+          <motion.p {...fade(0.1)} className="mb-7 flex items-center gap-3 text-sm tracking-wide text-mist">
             <span className="h-px w-10 rounded-full bg-signal" aria-hidden="true" />
-            Technology / Cybersecurity / GRC
+            Technology, Cybersecurity and GRC
           </motion.p>
 
-          <h1 className="font-display text-[clamp(3.25rem,8vw,7.25rem)] font-bold leading-[0.86] tracking-[-0.045em]">
+          <h1 className="font-display text-5xl font-bold leading-[0.86] tracking-tight lg:text-7xl">
             <ScrambleText text="Offensive minds." start={ready} className="block" />
             <ScrambleText text="Safer tomorrows." start={ready} delay={450} className="block text-white/40" />
           </h1>
@@ -65,7 +65,7 @@ export default function Hero({ ready }) {
 
         <motion.aside {...fade(0.75)} className="hidden lg:block" aria-label="Threat posture summary">
           <div className="corner-cuts hud-grid relative aspect-square max-w-[420px] border border-signal/15 bg-ink-900/70 p-5 backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4 text-[10px] uppercase tracking-[0.22em]">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4 text-xs tracking-wide">
               <span>Threat position</span>
               <span className="flex items-center gap-2 text-alert"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-alert" />Live</span>
             </div>
@@ -80,10 +80,10 @@ export default function Hero({ ready }) {
               <span className="absolute left-[18%] top-[28%] h-2 w-2 rounded-full bg-alert shadow-[0_0_18px_rgba(255,181,71,.9)]" />
               <span className="absolute right-[22%] top-[58%] h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_18px_rgba(91,231,255,.9)]" />
               <div className="grid h-20 w-20 place-items-center rounded-full border border-white/10 bg-ink-950/90 text-center">
-                <div><strong className="block font-display text-2xl text-white">360°</strong><span className="text-[9px] tracking-[0.18em] text-mist">Coverage</span></div>
+                <div><strong className="block font-display text-2xl text-white">360°</strong><span className="text-xs text-mist">Coverage</span></div>
               </div>
             </div>
-            <div className="absolute bottom-5 left-5 right-5 grid grid-cols-3 gap-px bg-white/10 text-[9px] uppercase tracking-wider">
+            <div className="absolute bottom-5 left-5 right-5 grid grid-cols-3 gap-px bg-white/10 text-xs">
               {['Build', 'Defend', 'Govern'].map((label, i) => (
                 <div key={label} className="bg-ink-950/95 px-3 py-2.5 text-center"><span className="mr-1 text-signal">0{i + 1}</span>{label}</div>
               ))}

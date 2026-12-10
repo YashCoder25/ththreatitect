@@ -15,7 +15,7 @@ export default function Experience() {
         <motion.span aria-hidden="true" className="absolute -left-px top-0 w-px bg-signal-gradient" style={{ height }} />
         {approach.map(({ step, period, body }, i) => (
           <Reveal as="li" key={step} className="relative pb-16 pl-10 last:pb-0 sm:pl-14">
-            <span className="absolute -left-[13px] top-0 grid h-6 w-6 place-items-center rounded-full border border-signal/60 bg-ink-950 text-[11px] font-semibold text-signal">
+            <span className="absolute -left-[13px] top-0 grid h-6 w-6 place-items-center rounded-full border border-signal/60 bg-ink-950 text-xs font-semibold text-signal">
               {i + 1}
             </span>
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
