@@ -11,7 +11,7 @@ export default function GlassCard({ as: Tag = 'div', className = '', children, .
   return (
     <Tag
       onPointerMove={onMove}
-      className={`glass group relative overflow-hidden rounded-[1.75rem] transition-all duration-500 hover:-translate-y-1 hover:border-white/20 ${className}`}
+      className={`glass group relative overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-white/20 ${className}`}
       {...props}
     >
       <span

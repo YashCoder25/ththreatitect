@@ -14,7 +14,7 @@ export default function NotFound() {
       <div className="relative">
         <h1 className="font-display text-7xl font-bold sm:text-9xl"><ScrambleText text="404" /></h1>
         <p className="mt-4 text-lg">This page doesn’t exist. It may have moved.</p>
-        <Button href="/" className="mt-8">Go to the homepage</Button>
+        <Button href={import.meta.env.BASE_URL} className="mt-8">Go to the homepage</Button>
       </div>
     </main>
   );

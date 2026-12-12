@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 950: '#04060D', 900: '#080D1C', 800: '#0F1630', 700: '#1A2446' },
-        signal: '#5BE7FF',
-        pulse: '#7C6CFF',
+        ink: { 950: '#05080B', 900: '#0A1015', 800: '#0F181F', 700: '#1C2A33' },
+        signal: '#26D7F5',
+        pulse: '#1598B5',
         alert: '#FFB547',
-        mist: '#A9B4D0',
+        mist: '#9DACB8',
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        'signal-gradient': 'linear-gradient(120deg, #5BE7FF 0%, #7C6CFF 55%, #C46CFF 100%)',
+        'signal-gradient': 'linear-gradient(120deg, #26D7F5, #6FE6F9)',
       },
       keyframes: {
         drift: {

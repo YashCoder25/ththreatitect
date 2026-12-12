@@ -10,12 +10,9 @@ export const site = {
 };
 
 export const navLinks = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Capabilities' },
-  { id: 'projects', label: 'Services' },
-  { id: 'experience', label: 'Approach' },
-  { id: 'contact', label: 'Contact' },
-];
+  ['top', 'Home'], ['about', 'About'], ['solutions', 'Solutions'],
+  ['features', 'Features'], ['technology', 'Technology'], ['contact', 'Contact'],
+].map(([id, label]) => ({ id, label }));
 
 // TODO: replace with your real contact details and profiles.
 export const contact = {
@@ -24,9 +21,10 @@ export const contact = {
   location: 'India · serving clients worldwide',
 };
 
+// Add your real profile URLs here; only configured links are shown.
 export const socials = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: FiLinkedin },
-  { label: 'X (Twitter)', href: 'https://x.com/', icon: FiTwitter },
-  { label: 'GitHub', href: 'https://github.com/', icon: FiGithub },
+  { label: 'LinkedIn', href: '', icon: FiLinkedin },
+  { label: 'X (Twitter)', href: '', icon: FiTwitter },
+  { label: 'GitHub', href: '', icon: FiGithub },
   { label: 'Email', href: `mailto:${contact.email}`, icon: FiMail },
-];
+].filter((s) => s.href);

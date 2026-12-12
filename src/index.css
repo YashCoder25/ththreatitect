@@ -11,27 +11,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
-  body {
-    @apply bg-ink-950 font-sans text-mist antialiased;
-    text-rendering: optimizeLegibility;
-    background-image:
-      radial-gradient(circle at 12% 18%, rgba(91, 231, 255, 0.08), transparent 20rem),
-      radial-gradient(circle at 88% 42%, rgba(124, 108, 255, 0.07), transparent 24rem),
-      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-    background-size: auto, auto, 64px 64px, 64px 64px;
-    background-position: center;
-  }
-  body::before {
-    content: '';
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(4, 6, 13, 0.05), rgba(4, 6, 13, 0.78)),
-      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.025), transparent 42%);
-  }
+  body { @apply bg-ink-950 font-sans text-mist antialiased; }
   h1, h2, h3, h4 { @apply font-display text-white; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: rgba(91, 231, 255, 0.25); color: #fff; }
@@ -63,3 +43,8 @@
     clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   }
 }
+
+.grid-bg { background-image: linear-gradient(rgba(38,215,245,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(38,215,245,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 65% 40%, #000, transparent 70%); }
+.packet { stroke-dasharray: 3 97; animation: packet 3.5s linear infinite; }
+@keyframes packet { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) { .packet { animation: none; opacity: 0 } }

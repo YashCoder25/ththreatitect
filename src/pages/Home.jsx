@@ -1,14 +1,22 @@
+import { useEffect } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
-import Skills from '../components/sections/Skills';
-import Projects from '../components/sections/Projects';
-import Experience from '../components/sections/Experience';
+import Solutions from '../components/sections/Solutions';
+import Features from '../components/sections/Features';
+import Workflow from '../components/sections/Workflow';
+import Technology from '../components/sections/Technology';
+import CallToAction from '../components/sections/CallToAction';
 import Contact from '../components/sections/Contact';
 
 export default function Home({ ready }) {
+  // Honour deep links such as /#contact once the sections exist.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, []);
+
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink-950">
@@ -19,9 +27,11 @@ export default function Home({ ready }) {
       <main id="main">
         <Hero ready={ready} />
         <About />
-        <Skills />
-        <Projects />
-        <Experience />
+        <Solutions />
+        <Features />
+        <Workflow />
+        <Technology />
+        <CallToAction />
         <Contact />
       </main>
       <Footer />

@@ -6,7 +6,7 @@ import CustomCursor from './components/layout/CustomCursor';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 
-const MIN_LOADER_MS = 1100;
+const MIN_LOADER_MS = 500;
 
 export default function App() {
   const [loading, setLoading] = useState(true);

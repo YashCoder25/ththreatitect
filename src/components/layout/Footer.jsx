@@ -18,7 +18,7 @@ export default function Footer() {
           </ul>
         </nav>
         <div>
-          <h3 className="mb-4 text-sm font-semibold text-white">Follow</h3>
+          <h3 className="mb-4 text-sm font-semibold text-white">Connect</h3>
           <ul className="flex gap-3">
             {socials.map(({ label, href, icon: Icon }) => (
               <li key={label}>

@@ -1,9 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { copyFileSync } from 'node:fs';
+
+// GitHub Pages serves 404.html for unknown paths, which lets the app's NotFound route render.
+const spaFallback = { name: 'spa-404', closeBundle: () => copyFileSync('dist/index.html', 'dist/404.html') };
 
 export default defineConfig({
-  base: '/ththreatitect/',
-  plugins: [react()],
+  base: process.env.VERCEL ? '/' : '/ththreatitect/',
+  plugins: [react(), spaFallback],
   build: {
     target: 'es2019',
     cssCodeSplit: true,

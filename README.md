@@ -31,9 +31,9 @@ All copy lives in `src/data`, so you rarely need to touch components:
 | --- | --- |
 | `site.js` | Name, tagline, description, nav, contact details, social links |
 | `pillars.js` | About section (Technology / Cybersecurity / GRC) |
-| `capabilities.js` | Capabilities section and scrolling band |
-| `services.js` | Service cards (`span` sets card width on desktop) |
-| `approach.js` | Engagement timeline |
+| `solutions.js` | Solution cards and hero map |
+| `services.js` | Service cards (listed inside solutions) |
+| `approach.js` | How it works |
 
 Before launch:
 - Replace the placeholder email and social URLs in `site.js` (marked `TODO`).
@@ -47,7 +47,7 @@ src/
   assets/          logo.svg
   components/
     layout/        Navbar, Footer, Loader, CustomCursor, ScrollProgress, Logo
-    sections/      Hero, About, Skills, Projects, ProjectCard, Experience, Contact
+    sections/      Hero, About, Solutions, Features, Workflow, Technology, CallToAction, Contact
     ui/            Section, Button, GlassCard, Reveal, ScrambleText, BackgroundGlow
   data/            all site content
   hooks/           useScramble, useScrollSpy, useMediaQuery, useLockBodyScroll, useScrolled

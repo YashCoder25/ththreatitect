@@ -16,6 +16,15 @@ export default function Navbar() {
   useLockBodyScroll(open);
 
   useEffect(() => {
+    const els = document.querySelectorAll('main, footer');
+    els.forEach((el) => el.toggleAttribute('inert', open));
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const close = () => mq.matches && setOpen(false);
+    mq.addEventListener('change', close);
+    return () => mq.removeEventListener('change', close);
+  }, [open]);
+
+  useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -29,9 +38,9 @@ export default function Navbar() {
           scrolled ? 'glass rounded-full bg-ink-900/75 sm:max-w-5xl' : ''
         }`}
       >
-        <Logo />
+        <div onClick={() => setOpen(false)}><Logo /></div>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map(({ id, label }) => (
             <li key={id}>
               <a
@@ -52,13 +61,13 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a href="#contact" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink-950 transition hover:bg-signal md:inline-block">
-          Get a security review
+        <a href="#contact" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink-950 transition hover:bg-signal lg:inline-block">
+          Get Started
         </a>
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full text-white md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full text-white lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -72,7 +81,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 top-0 -z-10 bg-ink-950/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 top-0 -z-10 bg-ink-950/95 backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -94,6 +103,7 @@ export default function Navbar() {
                   </a>
                 </motion.li>
               ))}
+              <li><a href="#contact" onClick={() => setOpen(false)} className="mt-4 inline-block rounded-full bg-signal px-6 py-3 font-semibold text-ink-950">Get Started</a></li>
             </ul>
           </motion.div>
         )}
