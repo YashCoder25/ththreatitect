@@ -10,7 +10,7 @@ import Section from '../ui/Section';
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
 const empty = { name: '', email: '', company: '', service: '', message: '' };
 const field =
-  'w-full rounded-2xl border border-white/[0.09] bg-white/[0.035] px-4 py-3.5 text-white placeholder:text-mist/50 transition duration-300 focus:border-signal/60 focus:bg-white/[0.055] focus:outline-none focus-visible:ring-0';
+  'w-full rounded-2xl border border-navy/15 bg-snow px-4 py-3.5 text-navy placeholder:text-slate/50 transition duration-300 focus:border-cobalt/60 focus:bg-snow focus:outline-none focus-visible:ring-0';
 
 export default function Contact() {
   const [form, setForm] = useState(empty);
@@ -49,10 +49,10 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" title="Tell us what you need protected." intro="Share a little about your systems and goals. We’ll come back with a scoped plan.">
+    <Section id="contact" className="bg-ice" title="Tell us what you need protected." intro="Share a little about your systems and goals. We’ll come back with a scoped plan.">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <Reveal className="space-y-6">
-          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-lg text-white transition hover:text-signal">
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-lg text-navy transition hover:text-cobalt">
             <span className="glass grid h-12 w-12 place-items-center rounded-full"><FiMail aria-hidden="true" /></span>
             {contact.email}
           </a>
@@ -95,7 +95,7 @@ export default function Contact() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`text-sm ${status.type === 'error' ? 'text-alert' : 'text-signal'}`}
+                  className={`text-sm ${status.type === 'error' ? 'text-[#B42318]' : 'text-cobalt'}`}
                 >
                   {status.message}
                 </p>

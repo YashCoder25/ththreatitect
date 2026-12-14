@@ -38,7 +38,16 @@ All copy lives in `src/data`, so you rarely need to touch components:
 Before launch:
 - Replace the placeholder email and social URLs in `site.js` (marked `TODO`).
 - Replace `https://threatitect.com/` in `index.html`, `public/robots.txt` and `public/sitemap.xml` with your domain.
-- Add a 1200×630 `public/og-image.png` for link previews.
+
+## Threat film
+
+`src/assets/threat-film.mp4` is an original animation with a synthesized ambient score and no voiceover.
+Edit the scenes in `scripts/make_film.py`, then run `python3 scripts/make_film.py` (needs Pillow, numpy,
+ffmpeg and the Montserrat variable font; set `FONT=/path/to/the.ttf`).
+
+## Colors
+
+White `#FFFFFF`, ice `#F1F5F9`, navy `#0A2540`, cobalt `#0066FF`, slate `#334155` (see `tailwind.config.js`).
 
 ## Structure
 
@@ -47,7 +56,7 @@ src/
   assets/          logo.svg
   components/
     layout/        Navbar, Footer, Loader, CustomCursor, ScrollProgress, Logo
-    sections/      Hero, About, Solutions, Features, Workflow, Technology, CallToAction, Contact
+    sections/      Hero, HeroCanvas, ThreatFilm, SecurityMap, About, Solutions, Features, Workflow, Technology, CallToAction, Contact
     ui/            Section, Button, GlassCard, Reveal, ScrambleText, BackgroundGlow
   data/            all site content
   hooks/           useScramble, useScrollSpy, useMediaQuery, useLockBodyScroll, useScrolled

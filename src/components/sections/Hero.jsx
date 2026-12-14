@@ -1,80 +1,76 @@
-import { useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { solutions } from '../../data/solutions';
+import { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { FiPlay } from 'react-icons/fi';
 import { site } from '../../data/site';
-import logo from '../../assets/logo.svg';
+import { pillars } from '../../data/pillars';
+import { markPaths } from '../layout/Mark';
 import Button from '../ui/Button';
+import HeroCanvas from './HeroCanvas';
 
-const nodes = solutions.filter((s) => !s.planned);
-const pos = (i) => {
-  const a = (i / nodes.length) * Math.PI * 2 - Math.PI / 2;
-  return [50 + Math.cos(a) * 39, 50 + Math.sin(a) * 39];
-};
+const lines = ['Build security.', 'Understand risk.', 'Stay ahead.'];
+const ease = [0.16, 1, 0.3, 1];
+const from = [{ x: -260, y: 0 }, { x: 0, y: 220 }, { x: 160, y: -200 }]; // where each piece of the mark flies in from
 
-/** Interactive map of the security domains around the Threatitect mark. */
-function SecurityMap() {
-  const [active, setActive] = useState(0);
-  const rx = useSpring(useMotionValue(0));
-  const ry = useSpring(useMotionValue(0));
-  const tilt = (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const r = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
-    rx.set((0.5 - (e.clientY - r.top) / r.height) * 10);
-  };
-  return (
-    <div>
-      <motion.div onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0); }}
-        style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }} className="relative mx-auto aspect-square w-full max-w-md">
-        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
-          <polygon points={nodes.map((_, i) => pos(i).join()).join(' ')} stroke="#1C2A33" strokeWidth=".4" />
-          {nodes.map((n, i) => {
-            const [x, y] = pos(i);
-            const line = { x1: x, y1: y, x2: 50, y2: 50 };
-            return (
-              <g key={n.title}>
-                <line {...line} stroke={active === i ? '#26D7F5' : '#1C2A33'} strokeWidth=".4" />
-                <line {...line} className="packet" pathLength="100" stroke="#26D7F5" strokeWidth=".9" style={{ animationDelay: `${-i * 0.6}s` }} />
-              </g>
-            );
-          })}
-        </svg>
-        <img src={logo} alt="" className="absolute left-1/2 top-1/2 w-1/4 -translate-x-1/2 -translate-y-1/2" />
-        {nodes.map(({ title, icon: Icon }, i) => (
-          <button key={title} type="button" aria-label={title} aria-pressed={active === i}
-            onClick={() => setActive(i)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}
-            style={{ left: `${pos(i)[0]}%`, top: `${pos(i)[1]}%` }}
-            className="absolute grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border border-ink-700 bg-ink-900 text-white transition aria-pressed:border-signal aria-pressed:text-signal">
-            <Icon aria-hidden="true" />
-          </button>
-        ))}
-      </motion.div>
-      <p aria-live="polite" className="mx-auto mt-4 min-h-[5rem] max-w-md text-center text-sm">
-        <strong className="block text-white">{nodes[active].title}</strong>{nodes[active].text}
-      </p>
-    </div>
-  );
-}
-
+/** Cinematic opening: the frame opens, the mark assembles, the headline rises. */
 export default function Hero({ ready }) {
+  const shield = useRef(null);
+  const state = ready ? 'show' : 'hide';
+
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28">
-      <div aria-hidden="true" className="grid-bg absolute inset-0" />
-      <motion.div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]"
-        initial={{ opacity: 0, y: 16 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.7 }}>
-        <div>
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">
-            <span className="block">Build Security.</span><span className="block">Understand Risk.</span><span className="block">Stay Ahead.</span>
+    <section id="top" className="on-navy relative flex min-h-[100svh] flex-col overflow-hidden bg-navy-950 text-snow/80">
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,#12427c_0%,#0A2540_35%,#051629_75%)]" />
+      <div aria-hidden="true" className="hero-floor absolute -inset-x-1/2 bottom-0 h-1/2" />
+      <HeroCanvas target={shield} />
+
+      <div className="container-x relative grid flex-1 content-center items-center gap-6 pb-12 pt-28 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
+        <motion.div initial="hide" animate={state} transition={{ staggerChildren: 0.18, delayChildren: 0.7 }}>
+          <h1 className="text-[clamp(2.25rem,4.8vw,4rem)] font-bold leading-[1.08] tracking-tight">
+            {lines.map((line) => (
+              <span key={line} className="block overflow-hidden pb-1">
+                <motion.span className="block" variants={{ hide: { y: '110%' }, show: { y: 0, transition: { duration: 1, ease } } }}>{line}</motion.span>
+              </span>
+            ))}
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed">Threatitect brings cybersecurity, threat intelligence, and GRC together to help organizations understand threats, manage risks, and build stronger security strategies.</p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button href="#features">Explore Platform</Button>
-            <Button href="#solutions" variant="ghost">Discover Solutions</Button>
+          <motion.div variants={{ hide: { opacity: 0 }, show: { opacity: 1, transition: { duration: 1 } } }}>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              Threatitect brings cybersecurity, threat intelligence and GRC together, so you can understand threats, manage risk and build a stronger security strategy.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button href="#film"><FiPlay aria-hidden="true" /> Watch the threat film</Button>
+              <Button href="#solutions" variant="onDark">Discover solutions</Button>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <div ref={shield} className="relative order-first mx-auto grid aspect-square w-52 place-items-center sm:w-72 lg:order-none lg:w-full lg:max-w-[24rem]">
+          <div className="relative w-[68%] overflow-hidden">
+            <svg viewBox="414 14 849 452" role="img" aria-label="Threatitect logo" className="w-full overflow-visible drop-shadow-[0_0_30px_rgba(0,102,255,0.55)]">
+              {markPaths.map((d, i) => (
+                <motion.path key={d} d={d} fill={i === 2 ? '#0066FF' : '#FFFFFF'}
+                  initial={{ opacity: 0, ...from[i] }}
+                  animate={ready ? { opacity: 1, x: 0, y: 0 } : undefined}
+                  transition={{ duration: 1.4, delay: 0.3 + i * 0.22, ease }} />
+              ))}
+            </svg>
+            <span aria-hidden="true" className="sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[120%] bg-gradient-to-r from-transparent via-snow/30 to-transparent" />
           </div>
-          <p className="mt-10 text-sm text-white">{site.tagline}</p>
         </div>
-        <SecurityMap />
-      </motion.div>
+      </div>
+
+      <div className="relative border-t border-snow/15">
+        <ul className="container-x grid gap-3 py-5 sm:grid-cols-3">
+          {pillars.map(({ id, title, promise }) => (
+            <li key={id}><strong className="block font-display text-snow">{title}</strong><span className="text-sm text-sky">{promise}</span></li>
+          ))}
+        </ul>
+      </div>
+      <p className="sr-only">{site.tagline}</p>
+
+      {/* Letterbox bars that open like a film frame */}
+      {['top-0 origin-top', 'bottom-0 origin-bottom'].map((edge) => (
+        <motion.div key={edge} aria-hidden="true" className={`pointer-events-none absolute inset-x-0 z-10 h-1/2 bg-navy-950 ${edge}`}
+          initial={{ scaleY: 1 }} animate={ready ? { scaleY: 0 } : undefined} transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }} />
+      ))}
     </section>
   );
 }

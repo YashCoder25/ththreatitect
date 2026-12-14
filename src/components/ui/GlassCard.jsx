@@ -11,13 +11,13 @@ export default function GlassCard({ as: Tag = 'div', className = '', children, .
   return (
     <Tag
       onPointerMove={onMove}
-      className={`glass group relative overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-white/20 ${className}`}
+      className={`glass group relative overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-cobalt/40 ${className}`}
       {...props}
     >
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(420px circle at var(--x) var(--y), rgba(91,231,255,0.12), transparent 60%)' }}
+        style={{ background: 'radial-gradient(420px circle at var(--x) var(--y), rgba(0,102,255,0.08), transparent 60%)' }}
       />
       <div className="relative">{children}</div>
     </Tag>

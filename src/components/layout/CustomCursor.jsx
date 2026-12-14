@@ -42,13 +42,13 @@ export default function CustomCursor() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90]" style={{ opacity: visible ? 1 : 0 }}>
       <motion.div
-        className="absolute left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal"
+        className="absolute left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cobalt"
         style={{ x, y }}
       />
       <motion.div
-        className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-signal/60 mix-blend-screen"
+        className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cobalt/70"
         style={{ x: ringX, y: ringY }}
-        animate={{ width: hovering ? 56 : 32, height: hovering ? 56 : 32, backgroundColor: hovering ? 'rgba(91,231,255,0.08)' : 'rgba(91,231,255,0)' }}
+        animate={{ width: hovering ? 56 : 32, height: hovering ? 56 : 32, backgroundColor: hovering ? 'rgba(0,102,255,0.08)' : 'rgba(0,102,255,0)' }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       />
     </div>

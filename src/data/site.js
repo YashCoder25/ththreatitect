@@ -10,7 +10,7 @@ export const site = {
 };
 
 export const navLinks = [
-  ['top', 'Home'], ['about', 'About'], ['solutions', 'Solutions'],
+  ['top', 'Home'], ['film', 'Threats'], ['about', 'About'], ['solutions', 'Solutions'],
   ['features', 'Features'], ['technology', 'Technology'], ['contact', 'Contact'],
 ].map(([id, label]) => ({ id, label }));
 

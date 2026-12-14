@@ -3,6 +3,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import Hero from '../components/sections/Hero';
+import ThreatFilm from '../components/sections/ThreatFilm';
 import About from '../components/sections/About';
 import Solutions from '../components/sections/Solutions';
 import Features from '../components/sections/Features';
@@ -19,13 +20,14 @@ export default function Home({ ready }) {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink-950">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-navy">
         Skip to content
       </a>
       <ScrollProgress />
       <Navbar />
       <main id="main">
         <Hero ready={ready} />
+        <ThreatFilm />
         <About />
         <Solutions />
         <Features />

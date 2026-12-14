@@ -11,11 +11,11 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
-  body { @apply bg-ink-950 font-sans text-mist antialiased; }
-  h1, h2, h3, h4 { @apply font-display text-white; text-wrap: balance; }
+  body { @apply bg-snow font-sans text-slate antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy; text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: rgba(91, 231, 255, 0.25); color: #fff; }
-  :focus-visible { @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-ink-950; }
+  ::selection { background: rgba(0, 102, 255, 0.2); }
+  :focus-visible { @apply outline-none ring-2 ring-cobalt ring-offset-2 ring-offset-snow; }
 
   /* Hide the native cursor only while the custom one is mounted */
   html.has-custom-cursor,
@@ -25,26 +25,21 @@
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .glass {
-    @apply border border-white/[0.09] bg-white/[0.045] backdrop-blur-2xl;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-      0 24px 60px -36px rgba(0, 0, 0, 0.9);
+    @apply border border-navy/10 bg-snow;
+    box-shadow: 0 18px 40px -28px rgba(10, 37, 64, 0.35);
   }
-  .text-gradient { @apply bg-signal-gradient bg-clip-text text-transparent; }
-
-  .hud-grid {
-    background-image:
-      linear-gradient(rgba(91, 231, 255, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(91, 231, 255, 0.08) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .corner-cuts {
-    clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
-  }
+  .on-navy h1, .on-navy h2, .on-navy h3 { @apply text-snow; }
 }
 
-.grid-bg { background-image: linear-gradient(rgba(38,215,245,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(38,215,245,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 65% 40%, #000, transparent 70%); }
+.hero-floor {
+  background-image: linear-gradient(rgba(127,176,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(127,176,255,.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(transparent, #000 45%, transparent);
+}
+.sheen { animation: sheen 7s ease-in-out 2s infinite; }
+@keyframes sheen { 0%, 70% { transform: translateX(-120%) skewX(-18deg) } 100% { transform: translateX(320%) skewX(-18deg) } }
 .packet { stroke-dasharray: 3 97; animation: packet 3.5s linear infinite; }
 @keyframes packet { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
-@media (prefers-reduced-motion: reduce) { .packet { animation: none; opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .packet, .sheen { animation: none; opacity: 0 } }

@@ -14,9 +14,9 @@ export default function Technology() {
     <Section id="technology" title="Technology" intro="What this website is built with.">
       <ul className="flex flex-wrap gap-3">
         {stack.map(([name, role, Icon]) => (
-          <li key={name} className="glass flex grow basis-56 items-center gap-4 rounded-xl p-5 transition hover:-translate-y-1 hover:border-signal/60">
-            <Icon aria-hidden="true" className="text-2xl text-signal" />
-            <span><strong className="block text-white">{name}</strong><span className="text-sm">{role}</span></span>
+          <li key={name} className="glass flex grow basis-56 items-center gap-4 rounded-xl p-5 transition hover:-translate-y-1 hover:border-cobalt/60">
+            <Icon aria-hidden="true" className="text-2xl text-cobalt" />
+            <span><strong className="block text-navy">{name}</strong><span className="text-sm">{role}</span></span>
           </li>
         ))}
       </ul>

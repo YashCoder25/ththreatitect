@@ -10,10 +10,10 @@ export default function About() {
         {pillars.map(({ id, title, promise, icon: Icon, body }, i) => (
           <Reveal as="li" key={id} delay={i * 0.12}>
             <div className="glass flex gap-5 rounded-2xl p-6">
-              <Icon aria-hidden="true" className="mt-1 shrink-0 text-2xl text-signal" />
+              <Icon aria-hidden="true" className="mt-1 shrink-0 text-2xl text-cobalt" />
               <div>
                 <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-signal">{promise}</p>
+                <p className="mt-1 text-sm text-cobalt">{promise}</p>
                 <p className="mt-3">{body}</p>
               </div>
             </div>
