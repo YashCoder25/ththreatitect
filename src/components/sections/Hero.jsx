@@ -33,7 +33,7 @@ export default function Hero({ ready }) {
           </h1>
           <motion.div variants={{ hide: { opacity: 0 }, show: { opacity: 1, transition: { duration: 1 } } }}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed">
-              Threatitect brings cybersecurity, threat intelligence and GRC together, so you can understand threats, manage risk and build a stronger security strategy.
+              Threatitect brings security, threat intelligence and compliance together. We help you spot threats, manage risk and plan your next steps.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button href="#film"><FiPlay aria-hidden="true" /> Watch the threat film</Button>

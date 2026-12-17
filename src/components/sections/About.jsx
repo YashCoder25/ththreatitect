@@ -5,7 +5,7 @@ import Section from '../ui/Section';
 
 export default function About() {
   return (
-    <Section split id="about" title="Cybersecurity and GRC, working as one." intro={site.description}>
+    <Section split id="about" title="Cybersecurity and GRC, working as one." intro={site.intro}>
       <ul className="grid gap-4">
         {pillars.map(({ id, title, promise, icon: Icon, body }, i) => (
           <Reveal as="li" key={id} delay={i * 0.12}>
