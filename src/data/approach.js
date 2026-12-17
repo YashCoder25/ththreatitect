@@ -13,7 +13,7 @@ export const approach = [
   {
     step: 'Fix and build',
     period: 'Ongoing',
-    body: 'Findings become prioritised fixes; new software is developed securely from the first commit.',
+    body: 'We rank every finding by risk and fix the worst first. New software is built securely from the first line of code.',
   },
   {
     step: 'Defend',

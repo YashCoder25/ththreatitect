@@ -9,7 +9,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <main className="relative grid min-h-[100svh] place-items-center overflow-hidden px-6 text-center">
+    <main className="on-navy relative grid min-h-[100svh] place-items-center overflow-hidden bg-navy px-6 text-snow/80 text-center">
       <BackgroundGlow />
       <div className="relative">
         <h1 className="font-display text-7xl font-bold sm:text-9xl"><ScrambleText text="404" /></h1>

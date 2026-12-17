@@ -10,7 +10,7 @@ import Section from '../ui/Section';
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
 const empty = { name: '', email: '', company: '', service: '', message: '' };
 const field =
-  'w-full rounded-2xl border border-white/[0.09] bg-white/[0.035] px-4 py-3.5 text-white placeholder:text-mist/50 transition duration-300 focus:border-signal/60 focus:bg-white/[0.055] focus:outline-none focus-visible:ring-0';
+  'w-full rounded-2xl border border-navy/15 bg-ice/60 px-4 py-3.5 text-navy placeholder:text-slate/50 transition duration-300 focus:border-cobalt/70 focus:bg-snow focus:outline-none focus-visible:ring-0';
 
 export default function Contact() {
   const [form, setForm] = useState(empty);
@@ -49,15 +49,15 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" title="Tell us what you need protected." intro="Share a little about your systems and goals. We’ll come back with a scoped plan.">
+    <Section id="contact" className="bg-snow" title="Tell us what you need protected." intro="Share a little about your systems and goals. We’ll come back with a scoped plan.">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <Reveal className="space-y-6">
-          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-lg text-white transition hover:text-signal">
-            <span className="glass grid h-12 w-12 place-items-center rounded-full"><FiMail aria-hidden="true" /></span>
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-lg text-navy transition hover:text-cobalt">
+            <span className="glass grid h-12 w-12 place-items-center rounded-full text-cobalt"><FiMail aria-hidden="true" /></span>
             {contact.email}
           </a>
-          <p className="flex items-center gap-4 text-lg">
-            <span className="glass grid h-12 w-12 place-items-center rounded-full"><FiMapPin aria-hidden="true" /></span>
+          <p className="flex items-center gap-4 text-lg text-slate">
+            <span className="glass grid h-12 w-12 place-items-center rounded-full text-cobalt"><FiMapPin aria-hidden="true" /></span>
             {contact.location}
           </p>
         </Reveal>
@@ -65,26 +65,26 @@ export default function Contact() {
         <Reveal delay={0.1}>
           <GlassCard className="p-6 sm:p-10">
             <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm">
+              <label className="grid gap-2 text-sm font-medium text-navy">
                 Name
                 <input name="name" autoComplete="name" required value={form.name} onChange={update} className={field} />
               </label>
-              <label className="grid gap-2 text-sm">
+              <label className="grid gap-2 text-sm font-medium text-navy">
                 Work email
                 <input name="email" type="email" autoComplete="email" required value={form.email} onChange={update} className={field} />
               </label>
-              <label className="grid gap-2 text-sm">
+              <label className="grid gap-2 text-sm font-medium text-navy">
                 Company <span className="sr-only">(optional)</span>
                 <input name="company" autoComplete="organization" value={form.company} onChange={update} className={field} />
               </label>
-              <label className="grid gap-2 text-sm">
+              <label className="grid gap-2 text-sm font-medium text-navy">
                 Service
                 <select name="service" value={form.service} onChange={update} className={field}>
                   <option value="">Not sure yet</option>
                   {services.map((s) => <option key={s.id} value={s.title}>{s.title}</option>)}
                 </select>
               </label>
-              <label className="grid gap-2 text-sm sm:col-span-2">
+              <label className="grid gap-2 text-sm font-medium text-navy sm:col-span-2">
                 Message
                 <textarea name="message" rows={5} required value={form.message} onChange={update} className={`${field} resize-y`} />
               </label>
@@ -95,7 +95,7 @@ export default function Contact() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`text-sm ${status.type === 'error' ? 'text-alert' : 'text-signal'}`}
+                  className={`text-sm ${status.type === 'error' ? 'text-[#B42318]' : 'text-cobalt'}`}
                 >
                   {status.message}
                 </p>

@@ -1,22 +1,81 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { approach } from '../../data/approach';
+import useMediaQuery from '../../hooks/useMediaQuery';
 import Section from '../ui/Section';
 
+gsap.registerPlugin(ScrollTrigger);
+
 // The five engagement stages from approach.js, grouped into three steps.
-const steps = [['Identify Threats', 0, 2], ['Analyze & Manage Risks', 2, 3], ['Strengthen Security', 3, 5]];
+const steps = [
+  ['Identify Threats', 0, 2],
+  ['Analyze & Manage Risks', 2, 3],
+  ['Strengthen Security', 3, 5],
+];
 
 export default function Workflow() {
+  const gridRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 767px)');
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.workflow-line', {
+        scaleX: 0,
+        duration: isMobile ? 0.45 : 0.7,
+        stagger: 0.18,
+        ease: 'power3.out',
+        transformOrigin: 'left center',
+        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+      });
+
+      gsap.from('.workflow-card', {
+        y: isMobile ? 16 : 28,
+        opacity: 0,
+        duration: isMobile ? 0.45 : 0.7,
+        stagger: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [isMobile]);
+
   return (
-    <Section id="how" title="How it works" intro="Offence informs defence, and both feed governance.">
-      <ol className="grid gap-10 md:grid-cols-3 md:gap-6">
+    <Section
+      id="how"
+      className="on-navy relative overflow-hidden bg-navy text-snow/80"
+      title="How it works"
+      intro="Offence informs defence, and both feed governance."
+    >
+      <div className="cyber-grid-dark pointer-events-none absolute inset-0 opacity-30" />
+      <ol ref={gridRef} className="relative grid gap-6 md:grid-cols-3">
         {steps.map(([title, from, to], i) => (
-          <li key={title}>
-            <motion.div aria-hidden="true" className="mb-6 h-px origin-left bg-signal" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.45 }} />
-            <span className="font-display text-3xl text-signal">0{i + 1}</span>
-            <h3 className="mt-3 text-xl font-semibold">{title}</h3>
-            {approach.slice(from, to).map((a) => (
-              <p key={a.step} className="mt-4"><strong className="block text-white">{a.step} <span className="font-normal text-mist">({a.period})</span></strong>{a.body}</p>
-            ))}
+          <li key={title} className="workflow-card glass-navy rounded-3xl p-6 sm:p-7">
+            <div aria-hidden="true" className="workflow-line mb-6 h-0.5 w-full bg-gradient-to-r from-cobalt via-sky to-transparent" />
+            <div className="flex items-center justify-between">
+              <span className="font-display text-3xl font-bold text-sky">0{i + 1}</span>
+              <span className="rounded-full border border-snow/15 bg-snow/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-sky">
+                Phase 0{i + 1}
+              </span>
+            </div>
+            <h3 className="mt-4 text-xl font-semibold text-snow">{title}</h3>
+            <div className="mt-5 space-y-4">
+              {approach.slice(from, to).map((a) => (
+                <div key={a.step} className="rounded-2xl border border-snow/10 bg-navy-950/65 p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <strong className="font-display text-sm font-semibold text-snow">{a.step}</strong>
+                    <span className="font-mono text-xs text-sky">{a.period}</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-snow/75">{a.body}</p>
+                </div>
+              ))}
+            </div>
           </li>
         ))}
       </ol>

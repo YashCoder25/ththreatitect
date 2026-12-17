@@ -8,5 +8,5 @@ export const solutions = [
   { title: 'Governance, Risk & Compliance', icon: FiAward, services: ['iso27001', 'soc2'], text: 'Build the policies, controls and evidence auditors ask for.' },
   { title: 'Security Monitoring', icon: FiActivity, services: ['soc'], text: 'Round-the-clock watch over your environment, with escalation.' },
   { title: 'Security Awareness', icon: FiUsers, services: [], planned: true, text: 'Training that helps your people spot and report threats.' },
-  { title: 'Secure Software Development', icon: FiCode, services: ['secure-development'], wide: true, text: 'Software designed with threat modelling and code review from the first sprint.' },
+  { title: 'Secure Software Development', icon: FiCode, services: ['secure-development'], text: 'Software designed with threat modelling and code review from the first sprint.' },
 ];

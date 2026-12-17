@@ -6,14 +6,14 @@ export const pillars = [
     title: 'Technology',
     promise: 'Build with confidence',
     icon: FiCode,
-    body: 'Software designed and developed with security built into every stage, not bolted on at the end.',
+    body: 'We build software with security in mind from the first step, not added at the end.',
   },
   {
     id: 'cybersecurity',
     title: 'Cybersecurity',
     promise: 'Defend with intelligence',
     icon: FiShield,
-    body: 'Offensive testing, round-the-clock monitoring and darkweb intelligence that find threats before attackers act on them.',
+    body: 'We test your systems the way an attacker would, watch them around the clock and track leaked data on the dark web. We find threats before attackers use them.',
   },
   {
     id: 'grc',

@@ -14,6 +14,7 @@ export default function Navbar() {
   const active = useScrollSpy(ids);
   const scrolled = useScrolled();
   useLockBodyScroll(open);
+  const light = scrolled && !open; // white bar once past the hero's top edge; otherwise sits on navy
 
   useEffect(() => {
     const els = document.querySelectorAll('main, footer');
@@ -34,11 +35,11 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
       <nav
         aria-label="Primary"
-        className={`container-x mt-3 flex items-center justify-between px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-          scrolled ? 'glass rounded-full bg-ink-900/75 sm:max-w-5xl' : ''
+        className={`container-x mt-4 flex items-center justify-between rounded-full border px-4 py-2 backdrop-blur-xl transition-colors duration-500 sm:max-w-5xl sm:px-5 ${
+          light ? 'border-navy/10 bg-snow/90 shadow-[0_18px_40px_-24px_rgba(10,37,64,0.5)]' : 'border-snow/15 bg-snow/[0.07]'
         }`}
       >
-        <div onClick={() => setOpen(false)}><Logo /></div>
+        <div onClick={() => setOpen(false)}><Logo onDark={!light} /></div>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map(({ id, label }) => (
@@ -46,12 +47,12 @@ export default function Navbar() {
               <a
                 href={`#${id}`}
                 aria-current={active === id ? 'true' : undefined}
-                className="relative rounded-full px-4 py-2 text-sm text-mist transition-colors hover:text-white aria-[current]:text-white"
+                className={`relative rounded-full px-3 py-2 text-sm transition-colors ${light ? 'text-slate hover:text-navy aria-[current]:text-navy' : 'text-snow/80 hover:text-snow aria-[current]:text-snow'}`}
               >
                 {active === id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
+                    className={`absolute inset-0 -z-10 rounded-full ${light ? 'bg-ice' : 'bg-snow/10'}`}
                     transition={{ type: 'spring', stiffness: 400, damping: 35 }}
                   />
                 )}
@@ -61,13 +62,13 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a href="#contact" className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink-950 transition hover:bg-signal lg:inline-block">
+        <a href="#contact" className="hidden rounded-full bg-cobalt px-5 py-2 text-sm font-semibold text-snow shadow-[0_8px_24px_-8px_rgba(0,102,255,0.9)] transition hover:bg-cobalt-dark lg:inline-block">
           Get Started
         </a>
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full text-white lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full lg:hidden" style={{ color: light ? '#0A2540' : '#FFFFFF' }}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -81,7 +82,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 top-0 -z-10 bg-ink-950/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 top-0 -z-10 bg-navy-950/[0.97] backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -97,13 +98,13 @@ export default function Navbar() {
                   <a
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
-                    className="block py-2 font-display text-4xl font-semibold text-white"
+                    className="block py-2 font-display text-4xl font-semibold text-snow"
                   >
                     {label}
                   </a>
                 </motion.li>
               ))}
-              <li><a href="#contact" onClick={() => setOpen(false)} className="mt-4 inline-block rounded-full bg-signal px-6 py-3 font-semibold text-ink-950">Get Started</a></li>
+              <li><a href="#contact" onClick={() => setOpen(false)} className="mt-4 inline-block rounded-full bg-cobalt px-6 py-3 font-semibold text-snow">Get Started</a></li>
             </ul>
           </motion.div>
         )}

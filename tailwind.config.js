@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 950: '#05080B', 900: '#0A1015', 800: '#0F181F', 700: '#1C2A33' },
-        signal: '#26D7F5',
-        pulse: '#1598B5',
-        alert: '#FFB547',
-        mist: '#9DACB8',
+        // Option C: Crisp Light & Deep Navy
+        snow: '#FFFFFF',
+        ice: '#F1F5F9',
+        navy: { DEFAULT: '#0A2540', 950: '#051629' },
+        cobalt: { DEFAULT: '#0066FF', dark: '#0052CC' },
+        slate: '#334155',
+        sky: '#7FB0FF', // light tint of cobalt, for small text on navy
       },
       fontFamily: {
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         display: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-      },
-      backgroundImage: {
-        'signal-gradient': 'linear-gradient(120deg, #26D7F5, #6FE6F9)',
       },
       keyframes: {
         drift: {

@@ -1,23 +1,68 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { pillars } from '../../data/pillars';
 import { site } from '../../data/site';
-import Reveal from '../ui/Reveal';
+import useMediaQuery from '../../hooks/useMediaQuery';
+import GlassCard from '../ui/GlassCard';
 import Section from '../ui/Section';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function About() {
+  const listRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 767px)');
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.about-pillar', {
+        y: isMobile ? 16 : 32,
+        opacity: 0,
+        duration: isMobile ? 0.45 : 0.75,
+        stagger: isMobile ? 0.08 : 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [isMobile]);
+
   return (
-    <Section split id="about" title="Cybersecurity and GRC, working as one." intro={site.description}>
-      <ul className="grid gap-4">
+    <Section
+      split
+      id="about"
+      className="relative bg-snow"
+      title="Technology, cybersecurity and GRC, working as one."
+      intro={site.intro}
+    >
+      <ul ref={listRef} className="grid gap-4">
         {pillars.map(({ id, title, promise, icon: Icon, body }, i) => (
-          <Reveal as="li" key={id} delay={i * 0.12}>
-            <div className="glass flex gap-5 rounded-2xl p-6">
-              <Icon aria-hidden="true" className="mt-1 shrink-0 text-2xl text-signal" />
-              <div>
-                <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-signal">{promise}</p>
-                <p className="mt-3">{body}</p>
+          <li key={id} className="about-pillar">
+            <GlassCard as="article" className="rounded-2xl p-6 sm:p-7">
+              <div className="flex items-start gap-5">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cobalt/20 bg-ice text-cobalt transition-colors duration-300 group-hover:bg-cobalt group-hover:text-snow">
+                  <Icon aria-hidden="true" className="text-xl" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xl font-semibold text-navy">{title}</h3>
+                    <span className="font-mono text-xs font-semibold text-cobalt">0{i + 1}</span>
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-cobalt">{promise}</p>
+                  <p className="mt-3 text-slate leading-relaxed">{body}</p>
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </GlassCard>
+          </li>
         ))}
       </ul>
     </Section>
