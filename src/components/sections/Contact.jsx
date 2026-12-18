@@ -10,7 +10,7 @@ import Section from '../ui/Section';
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
 const empty = { name: '', email: '', company: '', service: '', message: '' };
 const field =
-  'w-full rounded-2xl border border-navy/15 bg-ice/60 px-4 py-3.5 text-navy placeholder:text-slate/50 transition duration-300 focus:border-cobalt/70 focus:bg-snow focus:outline-none focus-visible:ring-0';
+  'w-full rounded-2xl border border-navy/15 bg-ice/60 px-4 py-3.5 text-navy placeholder:text-slate/70 transition duration-300 focus:border-cobalt/70 focus:bg-snow focus:outline-none focus-visible:ring-0';
 
 export default function Contact() {
   const [form, setForm] = useState(empty);
@@ -50,20 +50,20 @@ export default function Contact() {
 
   return (
     <Section id="contact" className="bg-snow" title="Tell us what you need protected." intro="Share a little about your systems and goals. We’ll come back with a scoped plan.">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <Reveal className="space-y-6">
-          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-lg text-navy transition hover:text-cobalt">
-            <span className="glass grid h-12 w-12 place-items-center rounded-full text-cobalt"><FiMail aria-hidden="true" /></span>
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
+        <Reveal className="space-y-5">
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 break-all text-base text-navy transition hover:text-cobalt sm:text-lg">
+            <span className="glass grid h-11 w-11 shrink-0 place-items-center rounded-full text-cobalt sm:h-12 sm:w-12"><FiMail aria-hidden="true" /></span>
             {contact.email}
           </a>
-          <p className="flex items-center gap-4 text-lg text-slate">
-            <span className="glass grid h-12 w-12 place-items-center rounded-full text-cobalt"><FiMapPin aria-hidden="true" /></span>
+          <p className="flex items-center gap-4 text-base text-slate sm:text-lg">
+            <span className="glass grid h-11 w-11 shrink-0 place-items-center rounded-full text-cobalt sm:h-12 sm:w-12"><FiMapPin aria-hidden="true" /></span>
             {contact.location}
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <GlassCard className="p-6 sm:p-10">
+          <GlassCard className="p-5 sm:p-10">
             <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-medium text-navy">
                 Name

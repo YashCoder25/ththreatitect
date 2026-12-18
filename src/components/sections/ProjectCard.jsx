@@ -6,7 +6,7 @@ export default function ProjectCard({ title, summary, tags, icon: Icon, featured
   return (
     <motion.div whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} className="h-full">
       <GlassCard as="article" className={`corner-cuts flex h-full flex-col p-7 ${featured ? 'sm:p-10' : ''}`}>
-        <div className="mb-5 flex items-center justify-between border-b border-navy/15 pb-3 text-xs text-slate/80">
+        <div className="mb-5 flex items-center justify-between border-b border-navy/15 pb-3 text-xs text-slate">
           <span>Threatitect / Service</span>
           <span className="text-cobalt">● Available</span>
         </div>

@@ -186,7 +186,7 @@ export default function CustomCursor() {
         }}
         transition={{ type: 'spring', stiffness: 520, damping: 28 }}
       >
-        <div className="h-2 w-2 rounded-[2px] border border-snow bg-cobalt shadow-[0_0_10px_rgba(0,102,255,0.9)]" />
+        <div className="h-2 w-2 rounded-none border border-snow bg-cobalt shadow-[0_0_10px_rgba(0,102,255,0.9)]" />
       </motion.div>
     </div>
   );

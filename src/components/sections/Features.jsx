@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { features } from '../../data/features';
+import Button from '../ui/Button';
 import Section from '../ui/Section';
 
 export default function Features() {
@@ -19,12 +20,14 @@ export default function Features() {
           {features.map((f, n) => {
             const active = n === i;
             return (
-              <button
+              <Button
                 key={f.title}
                 type="button"
+                variant="control"
+                size="none"
                 aria-pressed={active}
                 onClick={() => setI(n)}
-                className={`relative flex items-center gap-4 rounded-2xl border p-3 text-left transition-colors duration-200 ${
+                className={`relative flex items-center gap-4 rounded-2xl p-3 text-left ${
                   active
                     ? 'border-cobalt/60 text-navy'
                     : 'border-navy/10 bg-snow text-slate hover:border-cobalt/40 hover:text-navy'
@@ -48,9 +51,9 @@ export default function Features() {
                 </span>
                 <div>
                   <span className="block font-display text-sm font-semibold text-navy">{f.title}</span>
-                  <span className="mt-0.5 block text-xs text-slate/80">{f.text}</span>
+                  <span className="mt-0.5 block text-xs text-slate">{f.text}</span>
                 </div>
-              </button>
+              </Button>
             );
           })}
         </div>

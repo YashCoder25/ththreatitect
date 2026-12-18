@@ -65,7 +65,7 @@ export default function ThreatDefenseCanvas({ stage = 0, target }) {
       if (t && t.width > 0) {
         cx = t.left - box.left + t.width / 2;
         cy = t.top - box.top + t.height / 2;
-        radius = Math.max(48, t.width * 0.65);
+        radius = Math.max(52, Math.max(t.width, t.height) * 0.62);
       } else {
         cx = w / 2;
         cy = h / 2;

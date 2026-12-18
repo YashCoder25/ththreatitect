@@ -3,7 +3,7 @@ import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer className="on-navy bg-navy-950 text-snow/75 pb-[max(2rem,env(safe-area-inset-bottom))] pt-14">
+    <footer className="on-navy bg-navy-950 text-snow/80 pb-[max(2rem,env(safe-area-inset-bottom))] pt-14">
       <div className="container-x grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Logo onDark />

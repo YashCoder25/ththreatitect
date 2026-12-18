@@ -117,7 +117,7 @@ function CyberHorizonCanvas() {
 
 export default function CallToAction() {
   return (
-    <section aria-labelledby="cta-heading" className="on-navy relative overflow-hidden bg-navy-950 py-28 text-snow/80 sm:py-40">
+    <section aria-labelledby="cta-heading" className="on-navy relative overflow-hidden bg-navy-950 py-20 text-snow/80 sm:py-36">
       <div className="cyber-grid-dark pointer-events-none absolute inset-0 opacity-45" />
       <CyberHorizonCanvas />
       <div
@@ -127,19 +127,19 @@ export default function CallToAction() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950 via-transparent to-navy-950" />
 
       <Reveal className="container-x relative text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-snow/15 bg-snow/[0.06] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-sky backdrop-blur-md">
+        <span className="inline-flex items-center gap-2 rounded-full border border-snow/15 bg-snow/[0.06] px-4 py-1.5 font-mono text-xs font-medium tracking-wide text-sky backdrop-blur-md">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cobalt" />
           Global Security Partner
         </span>
-        <h2 id="cta-heading" className="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
+        <h2 id="cta-heading" className="mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
           Your security journey <span className="font-serif font-normal italic text-sky">starts here.</span>
         </h2>
-        <p className="mx-auto mt-5 max-w-lg text-lg text-snow/80">
+        <p className="mx-auto mt-5 max-w-lg text-base text-snow/80 sm:text-lg">
           Build a stronger security foundation across engineering, offensive defence, and compliance with Threatitect.
         </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-4">
-          <Button href="#contact" variant="light">Talk to us</Button>
-          <Button href="#solutions" variant="glass">
+        <div className="mx-auto mt-8 flex max-w-md flex-col justify-center gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:gap-4">
+          <Button href="#contact" variant="light" className="w-full sm:w-auto">Talk to us</Button>
+          <Button href="#solutions" variant="glass" className="w-full sm:w-auto">
             See solutions <FiArrowRight aria-hidden="true" />
           </Button>
         </div>

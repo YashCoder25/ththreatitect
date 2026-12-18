@@ -72,16 +72,16 @@ export default function Technology() {
         </div>
 
         <div>
-          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate">
+          <p className="mb-3 font-display text-sm font-semibold text-navy">
             Platform &amp; Web Engineering Stack
           </p>
-          <ul className="flex flex-wrap gap-3">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {stack.map(([name, role, Icon]) => (
               <li
                 key={name}
-                className="tech-item glass flex grow basis-52 items-center gap-4 rounded-xl p-4 transition duration-300 hover:-translate-y-1 hover:border-cobalt/60"
+                className="tech-item glass flex items-center gap-4 rounded-xl p-4 transition duration-300 hover:-translate-y-1 hover:border-cobalt/60"
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ice text-cobalt">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ice text-cobalt">
                   <Icon aria-hidden="true" className="text-xl" />
                 </span>
                 <span>

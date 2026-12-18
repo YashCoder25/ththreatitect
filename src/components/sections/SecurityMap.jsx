@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { solutions } from '../../data/solutions';
 import Mark from '../layout/Mark';
+import Button from '../ui/Button';
 
 const nodes = solutions.filter((s) => !s.planned);
 const pos = (i) => {
@@ -37,17 +38,17 @@ export default function SecurityMap() {
             );
           })}
         </svg>
-        <Mark className="absolute left-1/2 top-1/2 w-1/4 -translate-x-1/2 -translate-y-1/2" />
+        <Mark className="absolute left-1/2 top-1/2 w-1/5 -translate-x-1/2 -translate-y-1/2 sm:w-1/4" />
         {nodes.map(({ title, icon: Icon }, i) => (
-          <button key={title} type="button" aria-label={title} aria-pressed={active === i}
+          <Button key={title} type="button" variant="control" size="none" aria-label={title} aria-pressed={active === i}
             onClick={() => setActive(i)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}
             style={{ left: `${pos(i)[0]}%`, top: `${pos(i)[1]}%` }}
-            className="absolute grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border border-navy/15 bg-snow text-navy transition aria-pressed:border-cobalt aria-pressed:text-cobalt">
+            className="absolute grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border border-navy/15 bg-snow text-navy transition aria-pressed:border-cobalt aria-pressed:text-cobalt sm:h-12 sm:w-12">
             <Icon aria-hidden="true" />
-          </button>
+          </Button>
         ))}
       </motion.div>
-      <p aria-live="polite" className="mx-auto mt-4 min-h-[5rem] max-w-md text-center text-sm">
+      <p aria-live="polite" className="mx-auto mt-4 min-h-[4.5rem] max-w-md text-center text-sm sm:min-h-[5rem]">
         <strong className="block text-navy">{nodes[active].title}</strong>{nodes[active].text}
       </p>
     </div>

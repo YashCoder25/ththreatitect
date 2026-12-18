@@ -24,7 +24,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
-  body { @apply bg-snow font-sans text-slate antialiased; }
+  body { @apply bg-snow font-sans text-slate antialiased; overflow-x: clip; }
   h1, h2, h3, h4 { @apply font-display text-navy; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: rgba(0, 102, 255, 0.2); }

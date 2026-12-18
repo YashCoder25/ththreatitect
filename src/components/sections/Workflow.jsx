@@ -60,7 +60,7 @@ export default function Workflow() {
             <div aria-hidden="true" className="workflow-line mb-6 h-0.5 w-full bg-gradient-to-r from-cobalt via-sky to-transparent" />
             <div className="flex items-center justify-between">
               <span className="font-display text-3xl font-bold text-sky">0{i + 1}</span>
-              <span className="rounded-full border border-snow/15 bg-snow/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-sky">
+              <span className="rounded-full border border-snow/15 bg-snow/[0.06] px-3 py-1 font-mono text-xs tracking-wide text-sky">
                 Phase 0{i + 1}
               </span>
             </div>
@@ -72,7 +72,7 @@ export default function Workflow() {
                     <strong className="font-display text-sm font-semibold text-snow">{a.step}</strong>
                     <span className="font-mono text-xs text-sky">{a.period}</span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-snow/75">{a.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-snow/80">{a.body}</p>
                 </div>
               ))}
             </div>
