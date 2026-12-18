@@ -4,13 +4,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { services } from '../../data/services';
 import { solutions } from '../../data/solutions';
 import useMediaQuery from '../../hooks/useMediaQuery';
+import Button from '../ui/Button';
 import GlassCard from '../ui/GlassCard';
 import Section from '../ui/Section';
 import SecurityMap from './SecurityMap';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function SolutionCard({ title, icon: Icon, text, services: ids, planned }) {
+function SolutionCard({ title, icon: Icon, text, services: ids, planned, selected }) {
   const [flipped, setFlipped] = useState(false);
   const frontButtonRef = useRef(null);
   const backButtonRef = useRef(null);
@@ -23,8 +24,27 @@ function SolutionCard({ title, icon: Icon, text, services: ids, planned }) {
     (flipped ? backButtonRef : frontButtonRef).current?.focus();
   }, [flipped]);
 
+  // Roadmap items are not offered yet, so they get a static card with no "view details" control.
+  if (planned) {
+    return (
+      <GlassCard as="article" interactive={false} className="h-full border-dashed p-0">
+        <div className="flex h-full min-h-[22rem] flex-col items-start p-5 sm:p-7">
+          <span className="flex w-full items-center justify-between gap-3">
+            <span className="grid h-12 w-12 place-items-center rounded-xl border border-navy/10 bg-ice text-2xl text-slate">
+              <Icon aria-hidden="true" />
+            </span>
+            <span className="rounded-full border border-navy/15 bg-ice px-2.5 py-1 text-xs font-medium text-navy">Roadmap</span>
+          </span>
+          <h3 className="mt-6 font-display text-xl font-semibold text-navy">{title}</h3>
+          <p className="mt-3 text-slate">{text}</p>
+          <p className="mt-auto pt-5 text-sm font-medium text-slate">Planned. Not yet offered.</p>
+        </div>
+      </GlassCard>
+    );
+  }
+
   return (
-    <GlassCard as="article" className={`h-full p-0 ${planned ? 'border-dashed' : ''}`}>
+    <GlassCard as="article" className={`h-full p-0 ${selected ? 'border-cobalt ring-2 ring-cobalt/20' : ''}`}>
       <div className="relative h-full min-h-[22rem] [perspective:1000px]">
         <div
           className={`absolute inset-0 [transform-style:preserve-3d] transition-transform duration-700 motion-reduce:transition-none ${
@@ -51,9 +71,8 @@ function SolutionCard({ title, icon: Icon, text, services: ids, planned }) {
                 </span>
               )}
             </span>
-            <span className="mt-6 block font-display text-xl font-semibold text-navy">{title}</span>
+            <span className="mt-6 block font-display text-xl font-semibold text-navy">{title}{selected && <span className="sr-only"> (currently shown in the map)</span>}</span>
             <span className="mt-3 block text-slate">{text}</span>
-            {planned && <span className="mt-4 block text-sm font-medium text-navy">Planned. Not yet offered.</span>}
             <span className="mt-auto pt-5 text-sm font-semibold text-cobalt">Select to view details</span>
           </button>
 
@@ -74,17 +93,18 @@ function SolutionCard({ title, icon: Icon, text, services: ids, planned }) {
             ) : (
               <p className="mt-4 text-sm text-slate">{text}</p>
             )}
-            {planned && <p className="mt-3 text-sm font-medium text-navy">Planned. Not yet offered.</p>}
-            <button
+            <Button
               ref={backButtonRef}
               type="button"
+              variant="link"
+              size="none"
               tabIndex={flipped ? 0 : -1}
               onClick={() => setFlipped(false)}
-              className="mt-auto self-start pt-5 text-sm font-semibold text-cobalt"
+              className="mt-auto self-start pt-5 text-sm"
               aria-label={`Show ${title} overview`}
             >
               Back to overview
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -92,8 +112,11 @@ function SolutionCard({ title, icon: Icon, text, services: ids, planned }) {
   );
 }
 
+const mapNodes = solutions.filter((s) => !s.planned);
+
 export default function Solutions() {
   const gridRef = useRef(null);
+  const [activeTitle, setActiveTitle] = useState(mapNodes[0].title);
   const isMobile = useMediaQuery('(max-width: 767px)');
 
   useEffect(() => {
@@ -118,14 +141,14 @@ export default function Solutions() {
   return (
     <Section id="solutions" className="bg-ice" title="Solutions" intro="Pick a single engagement or combine them into one program.">
       <ul ref={gridRef} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <li className="solution-card sm:col-span-2 lg:col-span-1 lg:row-span-2">
+        <li className="solution-card sm:col-span-2 lg:col-span-2">
           <GlassCard as="div" className="flex h-full flex-col justify-center p-5 sm:p-8">
-            <SecurityMap />
+            <SecurityMap activeTitle={activeTitle} onSelect={setActiveTitle} />
           </GlassCard>
         </li>
         {solutions.map((solution) => (
           <li key={solution.title} className="solution-card">
-            <SolutionCard {...solution} />
+            <SolutionCard {...solution} selected={solution.title === activeTitle} />
           </li>
         ))}
       </ul>
