@@ -9,16 +9,11 @@ import Section from '../ui/Section';
 gsap.registerPlugin(ScrollTrigger);
 
 // Taken from package.json and .github/workflows.
-const stack = [
-  ['React 18', 'Interface', SiReact],
-  ['Three.js / R3F', '3D WebGL scene', SiThreedotjs],
-  ['GSAP ScrollTrigger', 'Scroll choreography', SiGreensock],
-  ['Lenis', 'Smooth scrolling', FiSettings],
-  ['Framer Motion 11', 'UI motion', SiFramer],
-  ['Tailwind CSS 3', 'Design system', SiTailwindcss],
-  ['Vite 5', 'Build & bundling', SiVite],
-  ['React Router 6', 'Routing', SiReactrouter],
-  ['GitHub Actions', 'Deployment to Pages', SiGithubactions],
+// Taken from package.json and .github/workflows, grouped so the list scans in three short columns.
+const stackGroups = [
+  ['Interface', [['React 18', 'Interface', SiReact], ['React Router 6', 'Routing', SiReactrouter], ['Tailwind CSS 3', 'Design system', SiTailwindcss]]],
+  ['Motion & 3D', [['Three.js / R3F', '3D WebGL scene', SiThreedotjs], ['Framer Motion 11', 'UI motion', SiFramer], ['GSAP ScrollTrigger', 'Scroll choreography', SiGreensock], ['Lenis', 'Smooth scrolling', FiSettings]]],
+  ['Build & delivery', [['Vite 5', 'Build & bundling', SiVite], ['GitHub Actions', 'Deployment to Pages', SiGithubactions]]],
 ];
 
 const standards = [
@@ -71,26 +66,28 @@ export default function Technology() {
           ))}
         </div>
 
-        <div>
-          <p className="mb-3 font-display text-sm font-semibold text-navy">
-            Platform &amp; Web Engineering Stack
-          </p>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {stack.map(([name, role, Icon]) => (
-              <li
-                key={name}
-                className="tech-item glass flex items-center gap-4 rounded-xl p-4 transition duration-300 hover:-translate-y-1 hover:border-cobalt/60"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ice text-cobalt">
-                  <Icon aria-hidden="true" className="text-xl" />
-                </span>
-                <span>
-                  <strong className="block text-sm text-navy">{name}</strong>
-                  <span className="text-xs text-slate">{role}</span>
-                </span>
-              </li>
+        <div className="pt-6">
+          <h3 className="mb-5 font-display text-xl font-semibold text-navy">Platform &amp; web engineering stack</h3>
+          <div className="tech-item glass grid gap-8 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
+            {stackGroups.map(([group, items]) => (
+              <div key={group}>
+                <h4 className="border-b border-navy/10 pb-2 font-display text-sm font-semibold text-navy">{group}</h4>
+                <ul className="mt-3 space-y-3">
+                  {items.map(([name, role, Icon]) => (
+                    <li key={name} className="flex items-center gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ice text-cobalt">
+                        <Icon aria-hidden="true" className="text-xl" />
+                      </span>
+                      <span>
+                        <strong className="block text-sm text-navy">{name}</strong>
+                        <span className="text-xs text-slate">{role}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </Section>

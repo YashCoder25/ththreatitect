@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { FiInfo } from 'react-icons/fi';
 import { features } from '../../data/features';
 import Button from '../ui/Button';
 import Section from '../ui/Section';
@@ -13,8 +14,12 @@ export default function Features() {
       id="features"
       className="bg-snow"
       title="Platform features"
-      intro="A preview of the planned Threatitect platform. It is a design concept, not a live product, and shows no real data."
+      intro="Explore what each part of the planned Threatitect platform could look like."
     >
+      <p role="note" className="mb-6 flex items-start gap-3 rounded-2xl border border-navy/10 bg-ice px-5 py-4 text-sm text-slate">
+        <FiInfo aria-hidden="true" className="mt-0.5 shrink-0 text-lg text-navy" />
+        <span><strong className="font-semibold text-navy">Design concept.</strong> This is a preview of a planned platform, not a live product, and it shows no real data.</span>
+      </p>
       <div className="grid gap-5 lg:grid-cols-[1fr_1.65fr]">
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1" role="group" aria-label="Choose a feature">
           {features.map((f, n) => {
@@ -27,7 +32,7 @@ export default function Features() {
                 size="none"
                 aria-pressed={active}
                 onClick={() => setI(n)}
-                className={`relative flex items-center gap-4 rounded-2xl p-3 text-left ${
+                className={`relative isolate flex items-center gap-4 rounded-2xl border p-3 text-left ${
                   active
                     ? 'border-cobalt/60 text-navy'
                     : 'border-navy/10 bg-snow text-slate hover:border-cobalt/40 hover:text-navy'
@@ -59,7 +64,7 @@ export default function Features() {
         </div>
 
         <div className="glass flex flex-col overflow-hidden rounded-3xl" aria-live="polite">
-          <div className="relative overflow-hidden border-b border-navy/10 bg-ice">
+          <div className="relative overflow-hidden border-b border-navy/10 bg-ice p-6">
             <AnimatePresence mode="wait">
               <motion.img
                 key={image}
@@ -71,7 +76,7 @@ export default function Features() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.985 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="block h-auto w-full"
+                className="block h-auto w-full rounded-2xl border border-navy/10"
               />
             </AnimatePresence>
           </div>
@@ -89,15 +94,12 @@ export default function Features() {
                   <h3 className="text-2xl font-semibold text-navy">{title}</h3>
                   <p className="mt-1 text-slate">{text}</p>
                 </div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-cobalt/35 bg-ice px-3 py-1 text-xs font-medium text-cobalt">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cobalt" />
-                  Concept preview
-                </span>
+                <span className="rounded-full border border-navy/15 bg-ice px-3 py-1 text-xs font-medium text-slate">Concept preview</span>
               </div>
 
               <dl className="grid gap-px bg-navy/10 sm:grid-cols-3">
                 {rows.map(([name, detail]) => (
-                  <div key={name} className="bg-snow p-5">
+                  <div key={name} className="bg-snow px-6 py-5">
                     <dt className="font-semibold text-navy">{name}</dt>
                     <dd className="mt-2 text-sm text-slate">{detail}</dd>
                   </div>

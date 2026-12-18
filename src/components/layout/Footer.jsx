@@ -13,7 +13,7 @@ export default function Footer() {
           <h3 className="mb-4 text-sm font-semibold text-snow">Explore</h3>
           <ul className="space-y-2 text-sm">
             {navLinks.map((l) => (
-              <li key={l.id}><a className="transition hover:text-sky" href={`#${l.id}`}>{l.label}</a></li>
+              <li key={l.id}><a className="block py-2 transition hover:text-sky lg:py-0" href={`#${l.id}`}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -27,7 +27,7 @@ export default function Footer() {
                   aria-label={label}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="border border-snow/20 grid h-10 w-10 place-items-center rounded-full transition hover:-translate-y-0.5 hover:text-sky"
+                  className="border border-snow/20 grid h-11 w-11 place-items-center rounded-full transition hover:-translate-y-0.5 hover:text-sky lg:h-10 lg:w-10"
                 >
                   <Icon aria-hidden="true" />
                 </a>

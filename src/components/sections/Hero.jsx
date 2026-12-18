@@ -1,16 +1,14 @@
 import { Suspense, lazy, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowRight, FiShield } from 'react-icons/fi';
-import { site } from '../../data/site';
 import Button from '../ui/Button';
 import Marquee from '../ui/Marquee';
 
 const HeroScene3D = lazy(() => import('./HeroScene3D'));
 
 const lines = [
-  { text: 'Build security.' },
-  { text: 'Understand risk.', className: 'font-serif font-normal italic text-sky' },
-  { text: 'Stay ahead.' },
+  { text: 'Offensive Minds.' },
+  { text: 'Safer Tomorrows.', className: 'font-serif font-normal italic text-sky' },
 ];
 const ease = [0.16, 1, 0.3, 1];
 const rise = { hide: { y: '105%', opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 0.95, ease } } };
@@ -53,10 +51,10 @@ export default function Hero({ ready }) {
         <motion.div initial="hide" animate={ready ? 'show' : 'hide'} transition={{ staggerChildren: 0.14, delayChildren: 0.12 }} className="flex w-full flex-col items-center">
           <motion.p variants={fade} className="inline-flex items-center gap-2 rounded-full border border-snow/20 bg-navy/70 px-3.5 py-1.5 text-xs text-snow backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-sm">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-cobalt shadow-[0_0_12px_3px_rgba(0,102,255,0.9)]" />
-            {site.tagline}
+            Technology · Cybersecurity · GRC
           </motion.p>
 
-          <h1 className="mt-6 text-[clamp(2.2rem,7vw,5.6rem)] font-bold leading-[1.04] tracking-[-0.035em] sm:mt-8">
+          <h1 className="mt-6 text-[clamp(2.1rem,8.5vw,5.6rem)] font-bold leading-[1.04] tracking-[-0.035em] sm:mt-8">
             {lines.map(({ text, className = '' }) => (
               <span key={text} className="block overflow-hidden px-1 pb-[0.12em] sm:px-2">
                 <motion.span variants={rise} className={`block ${className}`}>{text}</motion.span>

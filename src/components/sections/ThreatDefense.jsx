@@ -100,18 +100,13 @@ export default function ThreatDefense() {
         <div className="order-2 flex flex-col gap-3 lg:order-1">
           <div className="mb-1 flex items-center justify-between gap-2 text-xs font-medium tracking-wide text-sky">
             <span className="inline-flex items-center gap-2">
-              <span className={`h-2 w-2 rounded-full ${playing && !reduce ? 'animate-pulse bg-cobalt' : 'bg-sky/60'}`} />
-              Live Threat Simulation
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${playing && !reduce ? 'animate-pulse bg-cobalt' : 'bg-snow/40'}`} />
+              {playing && !reduce ? 'Live threat simulation' : 'Simulation paused'}
             </span>
-            <Button
-              type="button"
-              variant="chip"
-              size="sm"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? 'Pause automatic stage progression' : 'Resume automatic stage progression'}
-            >
-              {playing ? <FiPause size={12} aria-hidden="true" /> : <FiPlay size={12} aria-hidden="true" />}
-              {playing ? 'Auto-cycling' : 'Paused'}
+            {/* Label and icon both describe the action the button will take. */}
+            <Button type="button" variant="light" size="sm" onClick={() => setPlaying((p) => !p)} className="min-h-11">
+              {playing ? <FiPause size={14} aria-hidden="true" /> : <FiPlay size={14} aria-hidden="true" />}
+              {playing ? 'Pause' : 'Resume'}
             </Button>
           </div>
 
@@ -119,8 +114,8 @@ export default function ThreatDefense() {
             const selected = idx === active;
             const Icon = item.icon;
             return (
+              <div key={item.id} className="relative">
               <Button
-                key={item.id}
                 type="button"
                 variant="control"
                 size="none"
@@ -129,7 +124,7 @@ export default function ThreatDefense() {
                   setActive(idx);
                   setPlaying(false);
                 }}
-                className={`group relative overflow-hidden rounded-2xl p-4 text-left text-snow transition-all duration-300 sm:p-5 ${
+                className={`group relative overflow-hidden rounded-2xl border p-4 text-left text-snow transition-all duration-300 sm:p-5 ${
                   selected
                     ? 'border-cobalt/70 bg-navy shadow-[0_20px_50px_-24px_rgba(0,102,255,0.75)]'
                     : 'border-snow/10 bg-snow/[0.03] hover:border-snow/25 hover:bg-snow/[0.06]'
@@ -167,6 +162,14 @@ export default function ThreatDefense() {
                   />
                 )}
               </Button>
+              {selected && (
+                <>
+                  {/* Connector from the active stage to the visualisation (desktop two-column layout) */}
+                  <span aria-hidden="true" className="pointer-events-none absolute -right-6 top-1/2 hidden h-px w-6 bg-cobalt/60 lg:block" />
+                  <span aria-hidden="true" className="pointer-events-none absolute -right-[0.4rem] top-1/2 hidden h-2 w-2 -translate-y-1/2 rotate-45 border-r border-t border-cobalt bg-navy lg:block" />
+                </>
+              )}
+              </div>
             );
           })}
         </div>
