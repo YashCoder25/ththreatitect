@@ -44,6 +44,10 @@ export default function Home({ ready }) {
 
     document.fonts?.ready?.then(() => ScrollTrigger.refresh());
 
+    // Lenis also honours the CSS scroll-padding-top (5.5rem), so on phones, where the nav is
+    // short and sections already have top padding, the extra -72 left a large blank gap.
+    const anchorOffset = () => (window.matchMedia('(max-width: 639px)').matches ? 0 : -72);
+
     const onAnchorClick = (e) => {
       const anchor = e.target.closest?.('a[href^="#"]');
       if (!anchor) return;
@@ -52,14 +56,14 @@ export default function Home({ ready }) {
       const target = document.getElementById(hash.slice(1));
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -72 });
+      lenis.scrollTo(target, { offset: anchorOffset() });
       history.replaceState(null, '', hash);
     };
     document.addEventListener('click', onAnchorClick);
 
     if (location.hash) {
       const initial = document.getElementById(location.hash.slice(1));
-      if (initial) lenis.scrollTo(initial, { immediate: true, offset: -72 });
+      if (initial) lenis.scrollTo(initial, { immediate: true, offset: anchorOffset() });
     }
 
     return () => {
@@ -78,11 +82,11 @@ export default function Home({ ready }) {
       <Navbar />
       <main id="main">
         <Hero ready={ready} />
-        <About />
         <ThreatDefense />
-        <Solutions />
         <Features />
+        <Solutions />
         <Workflow />
+        <About />
         <Technology />
         <CallToAction />
         <Contact />

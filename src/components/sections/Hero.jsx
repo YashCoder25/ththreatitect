@@ -54,7 +54,7 @@ export default function Hero({ ready }) {
             Technology · Cybersecurity · GRC
           </motion.p>
 
-          <h1 className="mt-6 text-[clamp(2.1rem,8.5vw,5.6rem)] font-bold leading-[1.04] tracking-[-0.035em] sm:mt-8">
+          <h1 className="mt-6 text-[clamp(1.8rem,8.5vw,5.6rem)] font-bold leading-[1.04] tracking-[-0.035em] sm:mt-8">
             {lines.map(({ text, className = '' }) => (
               <span key={text} className="block overflow-hidden px-1 pb-[0.12em] sm:px-2">
                 <motion.span variants={rise} className={`block ${className}`}>{text}</motion.span>

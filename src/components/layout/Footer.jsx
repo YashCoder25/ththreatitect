@@ -4,8 +4,8 @@ import Logo from './Logo';
 export default function Footer() {
   return (
     <footer className="on-navy bg-navy-950 text-snow/80 pb-[max(2rem,env(safe-area-inset-bottom))] pt-14">
-      <div className="container-x grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
-        <div>
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
+        <div className="col-span-2 md:col-span-1">
           <Logo onDark />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.tagline} Integrated Technology, Cybersecurity and GRC.</p>
         </div>

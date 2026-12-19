@@ -24,7 +24,15 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
-  body { @apply bg-snow font-sans text-slate antialiased; overflow-x: clip; }
+  /* Belt and braces against sideways scroll: `clip` where supported, `hidden` on the root elsewhere.
+     An element wider than the screen makes iOS Safari zoom the whole page out, which looks like
+     tiny desktop text. */
+  html { overflow-x: hidden; max-width: 100%; }
+  body { @apply bg-snow font-sans text-slate antialiased; overflow-x: clip; max-width: 100%; min-width: 0; }
+  #root { max-width: 100%; }
+  img, svg, video, canvas { max-width: 100%; }
+  input, select, textarea { font-size: max(16px, 1em); } /* stops iOS zooming into focused fields */
+  button, a, [role='button'] { touch-action: manipulation; }
   h1, h2, h3, h4 { @apply font-display text-navy; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: rgba(0, 102, 255, 0.2); }
@@ -65,3 +73,9 @@
 .packet { stroke-dasharray: 4 96; animation: packet 3.2s linear infinite; }
 @keyframes packet { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
 @media (prefers-reduced-motion: reduce) { .packet, .sheen { animation: none; opacity: 0 } }
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { overflow-x: visible; }
+  section, article, li { break-inside: avoid-page; }
+}

@@ -11,9 +11,10 @@ export const site = {
   markets: 'India and international markets',
 };
 
+// Order matches the page: Home, Threats, Features, Solutions, About, Technology, Contact.
 export const navLinks = [
-  ['top', 'Home'], ['threats', 'Threats'], ['about', 'About'], ['solutions', 'Solutions'],
-  ['features', 'Features'], ['technology', 'Technology'], ['contact', 'Contact'],
+  ['top', 'Home'], ['threats', 'Threats'], ['features', 'Features'], ['solutions', 'Solutions'],
+  ['about', 'About'], ['technology', 'Technology'], ['contact', 'Contact'],
 ].map(([id, label]) => ({ id, label }));
 
 // TODO: replace with your real contact details and profiles.

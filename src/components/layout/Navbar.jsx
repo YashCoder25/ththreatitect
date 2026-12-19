@@ -33,7 +33,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
+    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] print:absolute">
       <div className="mx-auto mt-3 w-full max-w-5xl px-3 sm:mt-4 sm:px-6">
         <nav
           aria-label="Primary"
@@ -88,15 +88,16 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 top-0 -z-10 overflow-y-auto bg-navy-950/[0.97] backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 top-0 -z-10 overflow-y-auto overscroll-contain bg-navy-950/[0.97] backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <ul className="container-x flex min-h-full flex-col justify-center gap-1.5 pb-12 pt-24">
+            <ul className="container-x flex min-h-full flex-col justify-center pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(6rem,calc(env(safe-area-inset-top)+5.5rem))]">
               {navLinks.map(({ id, label }, i) => (
                 <motion.li
                   key={id}
+                  className="border-b border-snow/10"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i + 0.06 }}
@@ -104,19 +105,21 @@ export default function Navbar() {
                   <a
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
-                    className="block py-2 font-display text-2xl font-semibold text-snow sm:text-3xl"
+                    aria-current={active === id ? 'true' : undefined}
+                    className="flex min-h-[3.25rem] items-center justify-between gap-4 py-2 font-display text-xl font-semibold text-snow/90 transition-colors aria-[current]:text-sky sm:min-h-[3.75rem] sm:text-2xl"
                   >
                     {label}
+                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full transition-opacity ${active === id ? 'bg-cobalt opacity-100' : 'opacity-0'}`} />
                   </a>
                 </motion.li>
               ))}
-              <li className="pt-4">
+              <li className="pt-6">
                 <Button
                   href="#contact"
                   variant="primary"
                   size="md"
                   onClick={() => setOpen(false)}
-                  className="shadow-[0_8px_24px_-8px_rgba(0,102,255,0.9)]"
+                  className="w-full shadow-[0_8px_24px_-8px_rgba(0,102,255,0.9)] sm:w-auto"
                 >
                   Get Started
                 </Button>
