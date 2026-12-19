@@ -1,5 +1,5 @@
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 import useMediaQuery from '../../hooks/useMediaQuery';
@@ -109,6 +109,27 @@ function buildArcCurve(from, to, radius) {
   const dist = start.distanceTo(end);
   const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(radius + dist * 0.34);
   return new THREE.QuadraticBezierCurve3(start, mid, end);
+}
+
+/** Dynamically frames the 3D globe and fog so portrait mobile screens never crop or fog out the sphere. */
+function ResponsiveCamera({ fovDeg = 46 }) {
+  const { camera, size, scene } = useThree();
+  useEffect(() => {
+    const aspect = size.width / Math.max(size.height, 1);
+    const halfFovRad = ((fovDeg / 2) * Math.PI) / 180;
+    const desiredWidth = 4.65;
+    const zForWidth = desiredWidth / (2 * Math.tan(halfFovRad) * aspect);
+    const z = aspect < 1 ? Math.min(Math.max(zForWidth, 6.4), 13.5) : 6.1;
+
+    camera.position.set(0, 0, z);
+    camera.updateProjectionMatrix();
+
+    if (scene.fog) {
+      scene.fog.near = Math.max(1, z - 0.3);
+      scene.fog.far = z + 6.4;
+    }
+  }, [camera, size.width, size.height, scene, fovDeg]);
+  return null;
 }
 
 function CyberWorldGlobe({ isMobile, drag, resetSignal }) {
@@ -311,7 +332,7 @@ function CyberWorldGlobe({ isMobile, drag, resetSignal }) {
         </bufferGeometry>
         <pointsMaterial
           color="#7FB0FF"
-          size={isMobile ? 0.044 : 0.036}
+          size={isMobile ? 0.068 : 0.036}
           transparent
           opacity={0.78}
           sizeAttenuation
@@ -327,7 +348,7 @@ function CyberWorldGlobe({ isMobile, drag, resetSignal }) {
         </bufferGeometry>
         <pointsMaterial
           color="#FFFFFF"
-          size={isMobile ? 0.062 : 0.052}
+          size={isMobile ? 0.095 : 0.052}
           transparent
           opacity={0.98}
           sizeAttenuation
@@ -413,7 +434,7 @@ export default function HeroScene3D() {
   const [moved, setMoved] = useState(false); // true once the visitor has turned the globe away from home
   const wrapRef = useRef(null);
   const resetSignal = useRef(0);
-  const drag = useRef({ active: false, id: null, x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0, lastMove: -10, lastReset: 0, lastEvent: 0 });
+  const drag = useRef({ active: false, engaged: false, id: null, startX: 0, startY: 0, x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0, lastMove: -10, lastReset: 0, lastEvent: 0 });
 
   useEffect(() => {
     try {
@@ -436,8 +457,13 @@ export default function HeroScene3D() {
   const onPointerDown = (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const d = drag.current;
-    d.active = true;
+    if (d.active && e.pointerType !== 'mouse') return;
+    const isMouse = e.pointerType === 'mouse';
+    d.active = isMouse;
+    d.engaged = isMouse;
     d.id = e.pointerId;
+    d.startX = e.clientX;
+    d.startY = e.clientY;
     d.x = e.clientX;
     d.y = e.clientY;
     d.dx = 0;
@@ -445,22 +471,49 @@ export default function HeroScene3D() {
     d.vx = 0;
     d.vy = 0;
     d.lastEvent = performance.now();
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    setDragging(true);
-    setMoved(true);
+    if (isMouse) {
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      setDragging(true);
+    }
   };
   const onPointerMove = (e) => {
     const d = drag.current;
-    if (!d.active || e.pointerId !== d.id) return;
-    d.dx += e.clientX - d.x;
-    d.dy += e.clientY - d.y;
+    if (e.pointerId !== d.id || d.id === null) return;
+    if (!d.engaged) {
+      const totalDx = e.clientX - d.startX;
+      const totalDy = e.clientY - d.startY;
+      // On touchscreens, let mostly-vertical swipes scroll the page naturally.
+      if (Math.hypot(totalDx, totalDy) < 6) return;
+      if (Math.abs(totalDy) > Math.abs(totalDx) * 1.15) {
+        d.id = null;
+        return;
+      }
+      d.engaged = true;
+      d.active = true;
+      d.x = e.clientX;
+      d.y = e.clientY;
+      setDragging(true);
+      setMoved(true);
+      return;
+    }
+    if (!d.active) return;
+    const stepX = e.clientX - d.x;
+    const stepY = e.clientY - d.y;
+    if (e.pointerType === 'mouse' && !moved && Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 6) {
+      setMoved(true);
+    }
+    d.dx += stepX;
+    d.dy += stepY;
     d.x = e.clientX;
     d.y = e.clientY;
     d.lastEvent = performance.now();
   };
   const endDrag = (e) => {
     const d = drag.current;
-    if (!d.active || e.pointerId !== d.id) return;
+    if (e.pointerId !== d.id) return;
+    d.id = null;
+    d.engaged = false;
+    if (!d.active) return;
     d.active = false;
     // Released after pausing: no fling.
     if (performance.now() - d.lastEvent > 90) {
@@ -505,13 +558,14 @@ export default function HeroScene3D() {
               }}
             >
               <fog attach="fog" args={['#051629', 5.8, 12.5]} />
+              <ResponsiveCamera fovDeg={46} />
               <CyberWorldGlobe isMobile={isMobile} drag={drag} resetSignal={resetSignal} />
             </Canvas>
           </Suspense>
         </WebGLErrorBoundary>
       </div>
       {moved && (
-        <Button type="button" variant="chip" size="sm" onClick={resetView} className="absolute bottom-[5.25rem] right-4 z-10 sm:right-8">
+        <Button type="button" variant="chip" size="sm" onClick={resetView} className="absolute right-4 top-[4.85rem] z-10 sm:bottom-[5.25rem] sm:right-8 sm:top-auto">
           Reset globe view
         </Button>
       )}

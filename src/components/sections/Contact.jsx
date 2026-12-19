@@ -51,14 +51,14 @@ export default function Contact() {
   return (
     <Section id="contact" className="bg-snow" title="Tell us what you need protected." intro="Share a little about your systems and goals. We’ll come back with a scoped plan.">
       <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
-        <Reveal className="space-y-5">
-          <a href={`mailto:${contact.email}`} className="flex items-center gap-4 break-all text-base text-navy transition hover:text-cobalt sm:text-lg">
+        <Reveal className="space-y-4 sm:space-y-5">
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-3 text-[0.95rem] text-navy transition hover:text-cobalt sm:gap-4 sm:text-lg">
             <span className="glass grid h-11 w-11 shrink-0 place-items-center rounded-full text-cobalt sm:h-12 sm:w-12"><FiMail aria-hidden="true" /></span>
-            {contact.email}
+            <span className="min-w-0 break-words">{contact.email}</span>
           </a>
-          <p className="flex items-center gap-4 text-base text-slate sm:text-lg">
+          <p className="flex items-center gap-3 text-[0.95rem] text-slate sm:gap-4 sm:text-lg">
             <span className="glass grid h-11 w-11 shrink-0 place-items-center rounded-full text-cobalt sm:h-12 sm:w-12"><FiMapPin aria-hidden="true" /></span>
-            {contact.location}
+            <span className="min-w-0">{contact.location}</span>
           </p>
         </Reveal>
 
@@ -89,7 +89,7 @@ export default function Contact() {
                 <textarea name="message" rows={5} required value={form.message} onChange={update} className={`${field} resize-y`} />
               </label>
               <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-                <Button type="submit" disabled={status.type === 'sending'} className="disabled:opacity-60">
+                <Button type="submit" disabled={status.type === 'sending'} className="w-full disabled:opacity-60 sm:w-auto">
                   <FiSend aria-hidden="true" /> Send message
                 </Button>
                 <p

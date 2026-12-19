@@ -44,9 +44,8 @@ export default function Home({ ready }) {
 
     document.fonts?.ready?.then(() => ScrollTrigger.refresh());
 
-    // Lenis also honours the CSS scroll-padding-top (5.5rem), so on phones, where the nav is
-    // short and sections already have top padding, the extra -72 left a large blank gap.
-    const anchorOffset = () => (window.matchMedia('(max-width: 639px)').matches ? 0 : -72);
+    // Keep anchored section headings clearly below the floating navbar on both mobile and desktop.
+    const anchorOffset = () => (window.matchMedia('(max-width: 639px)').matches ? -68 : -72);
 
     const onAnchorClick = (e) => {
       const anchor = e.target.closest?.('a[href^="#"]');

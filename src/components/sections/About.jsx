@@ -27,7 +27,7 @@ export default function About() {
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 82%',
+          start: isMobile ? 'top 92%' : 'top 82%',
           once: true,
         },
       });
@@ -47,9 +47,9 @@ export default function About() {
       <ul ref={listRef} className="grid gap-4">
         {pillars.map(({ id, title, promise, icon: Icon, body }, i) => (
           <li key={id} className="about-pillar">
-            <GlassCard as="article" className="rounded-2xl p-6 sm:p-7">
+            <GlassCard as="article" className="rounded-2xl p-5 sm:p-7">
               {/* Phones: icon sits above the text so the copy uses the full card width. */}
-              <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
+              <div className="flex flex-col items-start gap-3.5 sm:flex-row sm:gap-5">
                 <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cobalt/20 bg-ice text-cobalt transition-colors duration-300 group-hover:bg-cobalt group-hover:text-snow">
                   <Icon aria-hidden="true" className="text-xl" />
                 </div>

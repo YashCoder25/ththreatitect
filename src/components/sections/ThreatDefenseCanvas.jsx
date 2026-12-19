@@ -65,7 +65,7 @@ export default function ThreatDefenseCanvas({ stage = 0, target }) {
       if (t && t.width > 0) {
         cx = t.left - box.left + t.width / 2;
         cy = t.top - box.top + t.height / 2;
-        radius = Math.max(52, Math.max(t.width, t.height) * 0.62);
+        radius = Math.max(44, Math.max(t.width, t.height) * 0.56);
       } else {
         cx = w / 2;
         cy = h / 2;
@@ -81,8 +81,18 @@ export default function ThreatDefenseCanvas({ stage = 0, target }) {
       const cfg = stageConfigs[stageRef.current] || stageConfigs[0];
       sweep = (sweep + dt * 0.85) % (Math.PI * 2);
 
+      // Fit outer concentric rings neatly inside the canvas on narrow mobile cards
+      const maxOuter = Math.max(radius * 1.45, Math.min(w, h) * 0.47);
+      const outerMult = Math.min(2.4, maxOuter / radius);
+      const ringMults = [
+        1,
+        1 + (outerMult - 1) * 0.3,
+        1 + (outerMult - 1) * 0.65,
+        outerMult,
+      ];
+
       // Concentric perimeter rings
-      [1, 1.42, 1.9, 2.4].forEach((mult, idx) => {
+      ringMults.forEach((mult, idx) => {
         ctx.lineWidth = idx === 0 ? 1.4 : 1;
         ctx.strokeStyle = idx === 0 ? 'rgba(0, 102, 255, 0.55)' : `rgba(127, 176, 255, ${0.18 - idx * 0.03})`;
         ctx.beginPath();
@@ -92,20 +102,21 @@ export default function ThreatDefenseCanvas({ stage = 0, target }) {
 
       // Radar sweep wedge
       if (!reduce) {
-        const grad = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 2.4);
+        const grad = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * outerMult);
         grad.addColorStop(0, 'rgba(0, 102, 255, 0.22)');
         grad.addColorStop(1, 'rgba(0, 102, 255, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius * 2.4, sweep - 0.38, sweep);
+        ctx.arc(cx, cy, radius * outerMult, sweep - 0.38, sweep);
         ctx.closePath();
         ctx.fill();
       }
 
       // Outer monitored sensor nodes
       nodes.forEach((n, idx) => {
-        const [nx, ny] = point(n.a + sweep * 0.08, n.r);
+        const nodeDist = Math.min(n.r, outerMult * 0.94);
+        const [nx, ny] = point(n.a + sweep * 0.08, nodeDist);
         ctx.strokeStyle = 'rgba(127, 176, 255, 0.14)';
         ctx.lineWidth = 0.8;
         ctx.beginPath();

@@ -124,7 +124,7 @@ export default function ThreatDefense() {
                   setActive(idx);
                   setPlaying(false);
                 }}
-                className={`group relative overflow-hidden rounded-2xl border p-4 text-left text-snow transition-all duration-300 sm:p-5 ${
+                className={`group relative flex w-full overflow-hidden rounded-2xl border p-4 text-left text-snow transition-all duration-300 sm:p-5 ${
                   selected
                     ? 'border-cobalt/70 bg-navy shadow-[0_20px_50px_-24px_rgba(0,102,255,0.75)]'
                     : 'border-snow/10 bg-snow/[0.03] hover:border-snow/25 hover:bg-snow/[0.06]'
@@ -175,13 +175,13 @@ export default function ThreatDefense() {
         </div>
 
         {/* Cinematic Radar & Protection Shield HUD (first on mobile so users see animation immediately) */}
-        <div className="glass-navy order-1 relative flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-3xl p-4 sm:min-h-[26rem] sm:p-8 lg:order-2">
+        <div className="glass-navy order-1 relative flex min-h-[23rem] flex-col justify-between overflow-hidden rounded-3xl p-4 sm:min-h-[26rem] sm:p-8 lg:order-2">
           <div className="cyber-grid-dark pointer-events-none absolute inset-0 opacity-45" />
 
           {/* Top Telemetry Bar */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-snow/10 pb-3.5 sm:pb-4">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-snow/10 pb-3 sm:pb-4">
             <div className="flex items-center gap-2">
-              <FiShield aria-hidden="true" className="text-cobalt" />
+              <FiShield aria-hidden="true" className="shrink-0 text-cobalt" />
               <span className="font-display text-xs font-semibold tracking-wide text-snow">
                 Threatitect Active Shield
               </span>
@@ -193,16 +193,42 @@ export default function ThreatDefense() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.25 }}
-                className="inline-flex items-center gap-2 rounded-full border border-cobalt/50 bg-cobalt/15 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-sky sm:px-3"
+                className="inline-flex items-center gap-1.5 rounded-full border border-cobalt/50 bg-cobalt/15 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-sky sm:gap-2 sm:px-3 sm:text-xs"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" />
                 {current.status}
               </motion.span>
             </AnimatePresence>
           </div>
 
+          {/* Mobile quick stage switcher so users can jump stages right inside the HUD */}
+          <div className="relative z-10 mt-3 flex items-center justify-between gap-2 lg:hidden">
+            <div className="flex items-center gap-1.5" role="group" aria-label="Select simulation stage">
+              {scenarios.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Stage ${s.code}: ${s.title}`}
+                  aria-pressed={idx === active}
+                  onClick={() => {
+                    setActive(idx);
+                    setPlaying(false);
+                  }}
+                  className={`flex h-9 min-w-[2.5rem] items-center justify-center rounded-full border px-2.5 font-mono text-[11px] font-semibold transition-colors ${
+                    idx === active
+                      ? 'border-cobalt bg-cobalt text-snow'
+                      : 'border-snow/10 bg-snow/[0.03] text-snow/80 hover:border-snow/25 hover:bg-snow/[0.06]'
+                  }`}
+                >
+                  {s.code}
+                </button>
+              ))}
+            </div>
+            <span className="font-mono text-[11px] text-sky">{current.code} / 0{scenarios.length}</span>
+          </div>
+
           {/* Interactive Tactical Canvas + Protection Shield Silhouette */}
-          <div className="relative my-3 flex min-h-[15rem] flex-1 items-center justify-center sm:my-4 sm:min-h-[19rem]">
+          <div className="relative my-2 flex min-h-[13.5rem] flex-1 items-center justify-center sm:my-4 sm:min-h-[19rem]">
             <ThreatDefenseCanvas stage={active} target={shieldRef} />
             <motion.div
               ref={shieldRef}
@@ -210,7 +236,7 @@ export default function ThreatDefense() {
               initial={reduce ? false : { scale: 0.94 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-              className="relative z-10 flex h-28 w-24 items-center justify-center sm:h-32 sm:w-28"
+              className="relative z-10 flex h-24 w-20 items-center justify-center sm:h-32 sm:w-28"
               style={{ filter: 'drop-shadow(0 0 28px rgba(0, 102, 255, 0.55))' }}
             >
               <svg

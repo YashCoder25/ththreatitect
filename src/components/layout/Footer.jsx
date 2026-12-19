@@ -3,23 +3,23 @@ import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer className="on-navy bg-navy-950 text-snow/80 pb-[max(2rem,env(safe-area-inset-bottom))] pt-14">
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
-        <div className="col-span-2 md:col-span-1">
+    <footer className="on-navy bg-navy-950 text-snow/80 pb-[max(2rem,env(safe-area-inset-bottom))] pt-12 sm:pt-14">
+      <div className="container-x grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_0.8fr] md:gap-10">
+        <div className="sm:col-span-2 md:col-span-1">
           <Logo onDark />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.tagline} Integrated Technology, Cybersecurity and GRC.</p>
+          <p className="mt-3.5 max-w-xs text-sm leading-relaxed sm:mt-4">{site.tagline} Integrated Technology, Cybersecurity and GRC.</p>
         </div>
         <nav aria-label="Footer">
-          <h3 className="mb-4 text-sm font-semibold text-snow">Explore</h3>
-          <ul className="space-y-2 text-sm">
+          <h3 className="mb-3 text-sm font-semibold text-snow sm:mb-4">Explore</h3>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-sm sm:grid-cols-1 sm:gap-y-2">
             {navLinks.map((l) => (
-              <li key={l.id}><a className="block py-2 transition hover:text-sky lg:py-0" href={`#${l.id}`}>{l.label}</a></li>
+              <li key={l.id}><a className="block py-2 transition hover:text-sky sm:py-1.5 lg:py-0" href={`#${l.id}`}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
         <div>
-          <h3 className="mb-4 text-sm font-semibold text-snow">Connect</h3>
-          <ul className="flex gap-3">
+          <h3 className="mb-3 text-sm font-semibold text-snow sm:mb-4">Connect</h3>
+          <ul className="flex flex-wrap gap-3">
             {socials.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <a
@@ -36,7 +36,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <p className="container-x mt-12 text-xs text-snow/60">
+      <p className="container-x mt-10 text-xs text-snow/60 sm:mt-12">
         © {new Date().getFullYear()} {site.name}. All rights reserved.
       </p>
     </footer>

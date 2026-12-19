@@ -88,12 +88,13 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 top-0 -z-10 overflow-y-auto overscroll-contain bg-navy-950/[0.97] backdrop-blur-xl lg:hidden"
+            data-lenis-prevent
+            className="fixed inset-0 -z-10 h-[100dvh] overflow-y-auto overscroll-contain bg-navy-950/[0.97] backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <ul className="container-x flex min-h-full flex-col justify-center pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(6rem,calc(env(safe-area-inset-top)+5.5rem))]">
+            <ul className="container-x flex min-h-full flex-col justify-center pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(5.5rem,calc(env(safe-area-inset-top)+5rem))]">
               {navLinks.map(({ id, label }, i) => (
                 <motion.li
                   key={id}

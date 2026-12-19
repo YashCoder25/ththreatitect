@@ -9,7 +9,7 @@ import Section from '../ui/Section';
 gsap.registerPlugin(ScrollTrigger);
 
 const face =
-  'col-start-1 row-start-1 flex flex-col rounded-sm border-t-4 p-5 shadow-[0_12px_30px_-22px_rgba(10,37,64,0.55)] [backface-visibility:hidden] sm:p-6';
+  'col-start-1 row-start-1 flex flex-col rounded-sm border-t-4 p-4 shadow-[0_12px_30px_-22px_rgba(10,37,64,0.55)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] sm:p-6';
 
 /** One whole-card button: tap or click anywhere to flip, tap again to flip back. */
 function SolutionCard({ title, text, details }) {
@@ -23,17 +23,17 @@ function SolutionCard({ title, text, details }) {
       className="group block h-full w-full text-left [perspective:1200px]"
     >
       <span
-        className={`grid h-full min-h-[11.5rem] transition-transform duration-700 ease-out [transform-style:preserve-3d] motion-reduce:duration-150 ${
+        className={`grid h-full min-h-[10.25rem] transition-transform duration-700 ease-out [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] motion-reduce:duration-150 sm:min-h-[12rem] ${
           flipped ? '[transform:rotateY(180deg)]' : ''
         }`}
       >
         {/* Front */}
         <span aria-hidden={flipped} className={`${face} border-cobalt bg-[#E6EFFC]`}>
-          <span className="block font-heading text-[1.35rem] font-bold uppercase leading-[1.15] tracking-wide text-navy sm:text-2xl">
+          <span className="block font-heading text-[1.25rem] font-bold uppercase leading-[1.15] tracking-wide text-navy sm:text-2xl">
             {title}
           </span>
-          <span className="mt-3 block text-base leading-relaxed text-slate">{text}</span>
-          <span className="mt-auto flex items-center gap-1.5 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-cobalt">
+          <span className="mt-2.5 block text-[0.95rem] leading-relaxed text-slate sm:mt-3 sm:text-base">{text}</span>
+          <span className="mt-auto flex items-center gap-1.5 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-cobalt sm:pt-5">
             <FiRotateCw aria-hidden="true" className="transition-transform duration-500 group-hover:rotate-180" />
             Tap to flip
           </span>
@@ -78,7 +78,7 @@ export default function Solutions() {
         stagger: isMobile ? 0.05 : 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: el, start: isMobile ? 'top 92%' : 'top 85%', once: true },
       });
     }, el);
 

@@ -16,12 +16,12 @@ export default function Features() {
       title="Platform features"
       intro="Explore what each part of the planned Threatitect platform could look like."
     >
-      <p role="note" className="mb-6 flex items-start gap-3 rounded-2xl border border-navy/10 bg-ice px-5 py-4 text-sm text-slate">
-        <FiInfo aria-hidden="true" className="mt-0.5 shrink-0 text-lg text-navy" />
+      <p role="note" className="mb-5 flex items-start gap-2.5 rounded-2xl border border-navy/10 bg-ice px-4 py-3 text-xs leading-relaxed text-slate sm:mb-6 sm:gap-3 sm:px-5 sm:py-4 sm:text-sm">
+        <FiInfo aria-hidden="true" className="mt-0.5 shrink-0 text-base text-navy sm:text-lg" />
         <span><strong className="font-semibold text-navy">Design concept.</strong> This is a preview of a planned platform, not a live product, and it shows no real data.</span>
       </p>
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.65fr]">
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1" role="group" aria-label="Choose a feature">
+      <div className="grid gap-4 lg:grid-cols-[1fr_1.65fr] lg:gap-5">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-1" role="group" aria-label="Choose a feature">
           {features.map((f, n) => {
             const active = n === i;
             return (
@@ -32,7 +32,7 @@ export default function Features() {
                 size="none"
                 aria-pressed={active}
                 onClick={() => setI(n)}
-                className={`relative isolate flex items-center gap-4 rounded-2xl border p-3 text-left ${
+                className={`relative isolate flex w-full flex-col items-start gap-2 rounded-2xl border p-3 text-left sm:flex-row sm:items-center sm:gap-4 ${
                   active
                     ? 'border-cobalt/60 text-navy'
                     : 'border-navy/10 bg-snow text-slate hover:border-cobalt/40 hover:text-navy'
@@ -48,15 +48,15 @@ export default function Features() {
                 )}
                 <span
                   aria-hidden="true"
-                  className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-xl transition-colors ${
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-base transition-colors sm:h-12 sm:w-12 sm:text-xl ${
                     active ? 'bg-cobalt text-snow shadow-[0_8px_20px_-8px_rgba(0,102,255,0.8)]' : 'bg-ice text-navy'
                   }`}
                 >
                   <f.icon />
                 </span>
-                <div>
-                  <span className="block font-display text-sm font-semibold text-navy">{f.title}</span>
-                  <span className="mt-0.5 block text-xs text-slate">{f.text}</span>
+                <div className="w-full min-w-0 sm:flex-1">
+                  <span className="block font-display text-xs font-semibold leading-snug text-navy sm:text-sm">{f.title}</span>
+                  <span className="mt-0.5 hidden text-xs text-slate sm:block">{f.text}</span>
                 </div>
               </Button>
             );
@@ -79,12 +79,12 @@ export default function Features() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.985 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="block h-auto w-full min-w-[36rem] max-w-none rounded-2xl border border-navy/10 sm:min-w-0 sm:max-w-full"
+                  className="block h-auto w-full min-w-[32rem] max-w-none rounded-2xl border border-navy/10 sm:min-w-0 sm:max-w-full"
                 />
               </AnimatePresence>
             </div>
-            <p aria-hidden="true" className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate sm:hidden">
-              <FiChevronsLeft /> Swipe to see the full screen <FiChevronsRight />
+            <p aria-hidden="true" className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate sm:hidden">
+              <FiChevronsLeft /> Swipe sideways to explore the full screen <FiChevronsRight />
             </p>
           </div>
 
@@ -96,19 +96,19 @@ export default function Features() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22 }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 px-5 py-5 sm:px-6">
-                <div>
-                  <h3 className="text-xl font-semibold text-navy sm:text-2xl">{title}</h3>
-                  <p className="mt-1 text-slate">{text}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-navy/10 px-4 py-4 sm:gap-3 sm:px-6 sm:py-5">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg font-semibold text-navy sm:text-2xl">{title}</h3>
+                  <p className="mt-1 text-sm text-slate sm:text-base">{text}</p>
                 </div>
-                <span className="rounded-full border border-navy/15 bg-ice px-3 py-1 text-xs font-medium text-slate">Concept preview</span>
+                <span className="shrink-0 rounded-full border border-navy/15 bg-ice px-2.5 py-1 text-[11px] font-medium text-slate sm:px-3 sm:text-xs">Concept preview</span>
               </div>
 
               <dl className="grid gap-px bg-navy/10 sm:grid-cols-3">
                 {rows.map(([name, detail]) => (
-                  <div key={name} className="bg-snow px-5 py-4 sm:px-6 sm:py-5">
-                    <dt className="font-semibold text-navy">{name}</dt>
-                    <dd className="mt-2 text-sm text-slate">{detail}</dd>
+                  <div key={name} className="bg-snow px-4 py-3.5 sm:px-6 sm:py-5">
+                    <dt className="text-sm font-semibold text-navy sm:text-base">{name}</dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-slate sm:mt-2 sm:text-sm">{detail}</dd>
                   </div>
                 ))}
               </dl>

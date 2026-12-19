@@ -117,7 +117,7 @@ function CyberHorizonCanvas() {
 
 export default function CallToAction() {
   return (
-    <section aria-labelledby="cta-heading" className="on-navy relative overflow-hidden bg-navy-950 py-20 text-snow/80 sm:py-36">
+    <section aria-labelledby="cta-heading" className="on-navy relative overflow-hidden bg-navy-950 py-16 text-snow/80 sm:py-32">
       <div className="cyber-grid-dark pointer-events-none absolute inset-0 opacity-45" />
       <CyberHorizonCanvas />
       <div

@@ -39,7 +39,7 @@ export default function Technology() {
         stagger: 0.05,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+        scrollTrigger: { trigger: el, start: isMobile ? 'top 92%' : 'top 82%', once: true },
       });
     }, el);
 
@@ -53,22 +53,22 @@ export default function Technology() {
       title="Built on modern engineering & enterprise trust."
       intro="The frameworks powering this experience alongside the security and compliance standards we deliver for clients."
     >
-      <div ref={wrapRef} className="space-y-8">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div ref={wrapRef} className="space-y-6 sm:space-y-8">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {standards.map(([title, detail]) => (
-            <div key={title} className="tech-item glass rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-cobalt/50">
+            <div key={title} className="tech-item glass rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:border-cobalt/50 sm:p-5">
               <div className="flex items-center gap-2.5 text-cobalt">
                 <FiCheckCircle aria-hidden="true" className="shrink-0 text-lg" />
                 <h3 className="font-display text-base font-semibold text-navy">{title}</h3>
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate">{detail}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate sm:mt-2.5">{detail}</p>
             </div>
           ))}
         </div>
 
-        <div className="pt-6">
-          <h3 className="mb-5 font-display text-xl font-semibold text-navy">Platform &amp; web engineering stack</h3>
-          <div className="tech-item glass grid gap-8 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="pt-2 sm:pt-6">
+          <h3 className="mb-4 font-display text-lg font-semibold text-navy sm:mb-5 sm:text-xl">Platform &amp; web engineering stack</h3>
+          <div className="tech-item glass grid gap-6 rounded-2xl p-5 sm:grid-cols-2 sm:gap-8 sm:p-6 lg:grid-cols-3">
             {stackGroups.map(([group, items]) => (
               <div key={group}>
                 <h4 className="border-b border-navy/10 pb-2 font-display text-sm font-semibold text-navy">{group}</h4>
@@ -78,7 +78,7 @@ export default function Technology() {
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ice text-cobalt">
                         <Icon aria-hidden="true" className="text-xl" />
                       </span>
-                      <span>
+                      <span className="min-w-0 flex-1">
                         <strong className="block text-sm text-navy">{name}</strong>
                         <span className="text-xs text-slate">{role}</span>
                       </span>
